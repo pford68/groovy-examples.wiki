@@ -1,6 +1,5 @@
-## Writing to Files
 
-## XML
+## Introduction
 For reading XML, use either `groovy.util.XmlParser` or `groovy.util.XmlSlurper`.  Both have the same approach to parsing xml. Both come with overloaded `parse()` methods plus some special methods such as `parseText()`, `parseFile()` and others.
 
 ### Traversing XML
