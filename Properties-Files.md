@@ -5,9 +5,11 @@
 
     ```groovy
     propertiesFile.withInputStream {
-       properties.load(it)
+       properties.load(it)   // "properties" is a Properties object created above.
     }
     ```
+1. Within the `withInputStream` closure, call `load(it)` on the properties instance, as shown in the previous example, and in the example below.
+   * "it" is the default closure parameter in Groovy, so it represents the prperties read from the InputStream and is being passed to `properties.load()`.
 
 ### Example
 For given test.properties file:
