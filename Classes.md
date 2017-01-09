@@ -7,8 +7,8 @@
 
      ```groovy
      class PersonWOConstructor {                                  
-       String name
-       Integer age
+         String name
+         Integer age
      }
      
      // The default constructor for the class above can be invoked in any of the following ways:
