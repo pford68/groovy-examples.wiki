@@ -7,22 +7,40 @@
 if you do not create a constructor (i.e., you use the default constructor), you always can invoke the 
 default constructor with named parameters, which map instance properties to actual parameters:
 
-     ```groovy
-     class PersonWOConstructor {                                  
-         String name
-         Integer age
-     }
+```groovy
+class PersonWOConstructor {                                  
+   String name
+   Integer age
+}
      
-     // The default constructor for the class above can be invoked in any of the following ways:
-     def person4 = new PersonWOConstructor()                      
-     def person5 = new PersonWOConstructor(name: 'Marie')         
-     def person6 = new PersonWOConstructor(age: 1)                
-     def person7 = new PersonWOConstructor(name: 'Marie', age: 2)
-     ```
+// The default constructor for the class above can be invoked in any of the following ways:
+def person4 = new PersonWOConstructor()                      
+def person5 = new PersonWOConstructor(name: 'Marie')         
+def person6 = new PersonWOConstructor(age: 1)                
+def person7 = new PersonWOConstructor(name: 'Marie', age: 2)
+```
 
      This saves you from having to overload the constructor many times to support the different parameter lists.
 
-## Declared Constructors
+### Declared Constructors
+Declared constructors use positional parameters.  However, Lists can be coerced into creating instances, when declared constructors exist:
+
+```groovy
+class PersonConstructor {
+    String name
+    Integer age
+
+    PersonConstructor(name, age) {          
+        this.name = name
+        this.age = age
+    }
+}
+
+def person1 = new PersonConstructor('Marie', 1)  
+def person2 = ['Marie', 2] as PersonConstructor  
+PersonConstructor person3 = ['Marie', 3]     
+```
+
 
 ## References
 * http://groovy-lang.org/objectorientation.html
@@ -32,3 +50,7 @@ default constructor with named parameters, which map instance properties to actu
 1. <a name="named_actual_parameters"></a>http://groovy-lang.org/objectorientation.html#_constructors
 
    >  In Groovy there are two ways to invoke constructors: with positional parameters or named parameters. The former one is like we invoke Java constructors, while the second way allows one to specify the parameter names when invoking the constructor.
+
+1. <a name="coerce_lists"></a>http://groovy-lang.org/objectorientation.html#_constructors
+
+   There is [sic] three forms of using a declared constructor. The first one is the normal Java way, with the new keyword. The others rely on coercion of lists into the desired types. In this case, it is possible to coerce with the as keyword and by statically typing the variable. 
