@@ -19,8 +19,7 @@ def person5 = new PersonWOConstructor(name: 'Marie')
 def person6 = new PersonWOConstructor(age: 1)                
 def person7 = new PersonWOConstructor(name: 'Marie', age: 2)
 ```
-
-     This saves you from having to overload the constructor many times to support the different parameter lists.
+This saves you from having to overload the constructor many times to support the different parameter lists.
 
 ### Declared Constructors
 Declared constructors use positional parameters.  However, Lists can be coerced into creating instances, when declared constructors exist[2](#coerce_lists):
