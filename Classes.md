@@ -2,8 +2,10 @@
 * Can be overloaded.
 * Formal parameters do not need types.
 * Can be called either with positional or named parameters[1](#named_actual_parameters)
-   * Moreover, if you do not create a constructor (i.e., you use the default constructor), you always can the 
-     default constructor with named parameters, which map instance properties to actual parameters:
+
+### Default Constructors
+if you do not create a constructor (i.e., you use the default constructor), you always can invoke the 
+default constructor with named parameters, which map instance properties to actual parameters:
 
      ```groovy
      class PersonWOConstructor {                                  
@@ -19,6 +21,8 @@
      ```
 
      This saves you from having to overload the constructor many times to support the different parameter lists.
+
+## Declared Constructors
 
 ## References
 * http://groovy-lang.org/objectorientation.html
