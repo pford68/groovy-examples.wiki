@@ -23,7 +23,7 @@ def person7 = new PersonWOConstructor(name: 'Marie', age: 2)
      This saves you from having to overload the constructor many times to support the different parameter lists.
 
 ### Declared Constructors
-Declared constructors use positional parameters.  However, Lists can be coerced into creating instances, when declared constructors exist:
+Declared constructors use positional parameters.  However, Lists can be coerced into creating instances, when declared constructors exist[2](#coerce_lists):
 
 ```groovy
 class PersonConstructor {
