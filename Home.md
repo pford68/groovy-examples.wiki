@@ -14,6 +14,12 @@ import java.math.BigInteger
 import java.math.BigDecimal
 ```
 
+## The `def` keyword
+It means that datatype or return type of a property/function/method is unspecified, and that Groovy will attempt to infer the type.
+* It does declare a function *per se*.  It is a return type.
+* If you use a visibility modifier, the presence of `def` is unnecessary.
+
+
 ## Operators
 ### The Elvis Operator
 A more concise ternary operator: `?:`
