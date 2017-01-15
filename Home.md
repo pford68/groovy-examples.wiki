@@ -29,3 +29,7 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
 
+## Visibility
+* Everything has `public` visibility by default.  
+   * This means that if you omit the visibility modifier for a class/method, the visibility is `public`.
+* To assign package (default) visibility to a class or method, you must annotate it with `@PackageScope`.
