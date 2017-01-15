@@ -1,5 +1,10 @@
 # Enough Groovy to be dangerous
 
+## Basics
+* Files have `.groovy` extensions
+* Semicolons are optional at the end of lines.
+
+
 ## Default Imports
 The following packages are automatically imported by Groovy, so you don't have to import them:
 
