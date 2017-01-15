@@ -2,6 +2,7 @@
 
 ## Basics
 * Very similar to Java, but less verbose.
+* Runs on the JVM, and Groovy scripts can use Java classes.
 * Files have `.groovy` extensions
 * Semicolons are optional at the end of lines.
 
