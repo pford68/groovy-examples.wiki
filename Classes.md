@@ -1,3 +1,7 @@
+## Syntax
+* Declared just like Java
+* Omitting the access modifier gives the class **public** visibility.
+
 ## Constructors
 * Can be overloaded.
 * Formal parameters do not need types.
