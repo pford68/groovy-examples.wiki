@@ -16,8 +16,12 @@ import java.math.BigDecimal
 
 ## The `def` keyword
 It means that datatype or return type of a property/function/method is unspecified, and that Groovy will attempt to infer the type.
-* It does declare a function *per se*.  It is a return type.
+* It does declare a standalone function *per se*.  It is a return type.
 * If you use a visibility modifier, the presence of `def` is unnecessary.
+
+
+## Functions
+* Can be invoked without parentheses around the parameter list.
 
 
 ## Operators
