@@ -1,6 +1,7 @@
 # Enough Groovy to be dangerous
 
 ## Basics
+* Very similar to Java, but less verbose.
 * Files have `.groovy` extensions
 * Semicolons are optional at the end of lines.
 
