@@ -1,4 +1,4 @@
-## Connecting to a URL
+## URL Fetching
 ### Example: Reading content from a web page
 
 ```groovy
@@ -34,7 +34,8 @@ url.withReader { reader ->
 Groovy features make screen scraping easy. Url fetching in groovy uses Java
 classes like `java.net.URL`, but facilitated by additional Groovy methods such as `withReader`.
 
-### URL Fetching
+### URL Fetching Again
+Same procedure as the example above.
 
 ```groovy
 import org.ccil.cowan.tagsoup.Parser;
