@@ -40,7 +40,7 @@ import org.ccil.cowan.tagsoup.Parser;
      
 String ENCODING = "UTF-8"
  
-@Grapes( @Grab('org.ccil.cowan.tagsoup:tagsoup:1.2') )       
+@Grab('org.ccil.cowan.tagsoup:tagsoup:1.2')       
 def PARSER = new XmlSlurper(new Parser() )
  
 def url = "http://www.bing.com/search?q=web+scraping"
@@ -86,7 +86,9 @@ With Jsoup is really easy to fetch and parse an url.
 * After creating the Connection object, we call it’s `get` method to retrieve the webpage, parse it as a DOM and return a Document object.
 
 ```groovy
-@Grapes( @Grab('org.jsoup:jsoup:1.6.1'))
+@Grab('org.jsoup:jsoup:1.10.2')
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document
 Document doc = Jsoup.connect("http://www.bing.com/search?q=web+scraping").get();
 ``` 
 
