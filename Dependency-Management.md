@@ -10,5 +10,14 @@ import org.springframework.jdbc.core.JdbcTemplate
 * Uses annotations to add a dependency to the classpath quickly.
 * Supports shorthand notation, like Gradle dependencies do.
 
+### Specify Additional Repositories
+Not all dependencies are in maven central. You can add new ones like this:
+
+```groovy
+@GrabResolver(name='restlet', root='http://maven.restlet.org/')
+@Grab(group='org.restlet', module='org.restlet', version='1.1.6')
+```
+
+
 ## References
 * http://docs.groovy-lang.org/latest/html/documentation/grape.html
