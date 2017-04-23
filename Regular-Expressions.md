@@ -3,7 +3,7 @@ def result = 'abc' =~ /[a-z]+/
 result.matches()  // TRUE
 ```
 
-## Creating a Regular Express
+## Creating a Regular Expression
 Surround a string with forward slashes (/) to make it a pattern, just like in JavaScript.
 
 
