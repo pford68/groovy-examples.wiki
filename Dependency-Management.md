@@ -18,6 +18,13 @@ Not all dependencies are in maven central. You can add new ones like this:
 @Grab(group='org.restlet', module='org.restlet', version='1.1.6')
 ```
 
+### Excluding Transitive Dependencies
+Use `@GrabExclude`:
+
+```groovy
+@Grab('net.sourceforge.htmlunit:htmlunit:2.8')
+@GrabExclude('xml-apis:xml-apis')
+```
 
 ## References
 * http://docs.groovy-lang.org/latest/html/documentation/grape.html
