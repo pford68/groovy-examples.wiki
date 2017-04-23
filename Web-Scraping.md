@@ -78,6 +78,29 @@ document.'**'.find{ it['@id'] == 'results'}.'**'.findAll{ it.name() == 'h3'}.a.e
 The second example uses the ‘**’ operator to ask for all elements of type `h3`. However, if we keep comparing it with the way it is done with JQuery we find the solution quite complex.
 
 
+## Jsoup
+With Jsoup is really easy to fetch and parse an url.  
+
+* We just define our dependency in the Jsoup library (thanks to `grape`).
+* Then we call the method connect in the `Jsoup` class. This creates a `Connection` object whose parameters can be modified to allow things like setting cookies on it. 
+* After creating the Connection object, we call it’s `get` method to retrieve the webpage, parse it as a DOM and return a Document object.
+
+```groovy
+@Grapes( @Grab('org.jsoup:jsoup:1.6.1'))
+Document doc = Jsoup.connect("http://www.bing.com/search?q=web+scraping").get();
+``` 
+
+
+#### CSS selectors
+JSoup’s most important feature is that it allows to use CSS selectors, a way to identify parts of a webpage that should be familiar to any JQuery or CSS user. 
+
+With the Document object we got before, the full code for filtering the links of interest for our example would be:
+```groovy
+def results = doc.select("#results h3 a")
+```
+
+
 ## References
 * http://mrhaki.blogspot.com/2009/10/groovy-goodness-reading-url-content.html
 * https://imediava.wordpress.com/2011/08/18/web-scraping-with-groovy-1-of-3/
+* https://imediava.wordpress.com/2011/09/24/web-scraping-with-groovy-3-of-3/
