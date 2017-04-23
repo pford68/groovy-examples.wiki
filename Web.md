@@ -30,5 +30,9 @@ url.withReader { reader ->
     assert 'Simple test document' == reader.readLine()
 ```
 
+## Web Scraping
+TBD
+
 ## References
 * http://mrhaki.blogspot.com/2009/10/groovy-goodness-reading-url-content.html
+* https://imediava.wordpress.com/2011/08/18/web-scraping-with-groovy-1-of-3/
