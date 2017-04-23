@@ -1,6 +1,6 @@
 ```groovy
 def result = 'abc' =~ /[a-z]+/
-result.matches()
+result.matches()  // TRUE
 ```
 
 ## Creating a Regular Express
@@ -30,3 +30,24 @@ Surround a string with forward slashes (/) to make it a pattern, just like in Ja
   assert "1234" ==~ /\d+/    // TRUE
   assert "FOO2" ==~ /\d+/    // FALSE!!!
   ```
+
+## Strings
+Groovy Strings have `replace` and `replaceAll` methods.
+
+## Collections
+Groovy also makes significant additions to what you can do with Collections. In addition to `each`, `collect`, `inject`, etc, there is a regular expression aware iterator called `grep` that will pass each item in the Collection through a filter and return a subset of items that match the filter. We can use a regular expression as a filter:
+
+```groovy
+// regular expression says 0 or more characters (".*") followed by the string "bar" that is at the end of the string ("$")
+assert ["foobar", "bazbar"] == ["foobar", "bazbar", "barquux"].grep(~/.*bar$/)
+```
+
+You can achieve the same thing with `findAll` but it takes a little more typing:
+
+```groovy
+assert ["foobar", "bazbar"] == ["foobar", "bazbar", "barquux"].findAll { it ==~ /.*bar$/ } 
+```
+
+
+## References
+* http://naleid.com/blog/2008/05/19/dont-fear-the-regexp
