@@ -26,5 +26,21 @@ Use `@GrabExclude`:
 @GrabExclude('xml-apis:xml-apis')
 ```
 
+### JDBC Drivers
+Because of the way JDBC drivers are loaded, you’ll need to configure Grape to attach JDBC driver dependencies to the system class loader:
+
+```groovy
+@GrabConfig(systemClassLoader=true)
+@Grab(group='mysql', module='mysql-connector-java', version='5.1.6')
+```
+
+### Using Grape From the Groovy Shell
+From `groovysh` use the method call variant instead of annotations:
+
+```groovy
+groovy.grape.Grape.grab(group:'org.springframework', module:'spring', version:'2.5.6')
+```
+
+
 ## References
 * http://docs.groovy-lang.org/latest/html/documentation/grape.html
