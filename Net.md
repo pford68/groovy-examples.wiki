@@ -1,5 +1,7 @@
 ## Connecting to a URL
 
+### Example: Reading content from a web page
+
 ```groovy
 // Contents of http://www.mrhaki.com/url.html:
 // Simple test document
