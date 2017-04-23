@@ -89,6 +89,7 @@ With Jsoup is really easy to fetch and parse an url.
 @Grab('org.jsoup:jsoup:1.10.2')
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document
+
 Document doc = Jsoup.connect("http://www.bing.com/search?q=web+scraping").get();
 ``` 
 
