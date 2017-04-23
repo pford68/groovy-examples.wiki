@@ -1,5 +1,4 @@
 ## Connecting to a URL
-
 ### Example: Reading content from a web page
 
 ```groovy
@@ -8,6 +7,7 @@
 // for testing URL extensions
 // in Groovy.
  
+// Convert the URL string to a URL.  This apparently does the fetch too.
 def url = "http://www.mrhaki.com/url.html".toURL()
  
 assert '''\
@@ -17,13 +17,15 @@ in Groovy.
 ''' == url.text
  
 def result = []
+// Looping through each line of the web page.
 url.eachLine {
     if (it =~ /Groovy/) {
         result << it
     }
 }
 assert ['in Groovy.'] == result
- 
+
+// Reading each line from the web page 
 url.withReader { reader ->
     assert 'Simple test document' == reader.readLine()
 ```
