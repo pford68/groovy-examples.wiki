@@ -1,3 +1,6 @@
+Groovy features make screen scraping easy. Url fetching in groovy uses Java
+classes like `java.net.URL`, but facilitated by additional Groovy methods such as `withReader`.
+
 ## URL Fetching
 ### Example: Reading content from a web page
 
@@ -30,12 +33,7 @@ url.withReader { reader ->
     assert 'Simple test document' == reader.readLine()
 ```
 
-## Web Scraping
-Groovy features make screen scraping easy. Url fetching in groovy uses Java
-classes like `java.net.URL`, but facilitated by additional Groovy methods such as `withReader`.
-
-### URL Fetching Again
-Same procedure as the example above.
+### Another example
 
 ```groovy
 import org.ccil.cowan.tagsoup.Parser;
@@ -54,7 +52,7 @@ new URL(url).withReader (ENCODING) { reader ->
 }
 ```
 
-### HTML Parsing
+## HTML Parsing
 Html parsing can be done with any of the many available html-parsing java tools like tagsoup or cyberneko. In this example we have used tagsoup and we can see how easy we declare our dependency on the library thanks to Grapes.
 
 On top of that groovy’s `xmlslurper` and `gpath` allow to access specific parts of the parsed html in a convenient way. For the example of the article we would just need a line of code to extract the titles of the search results.  
