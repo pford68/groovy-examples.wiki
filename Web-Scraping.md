@@ -107,3 +107,6 @@ def results = doc.select("#results h3 a")
 * http://mrhaki.blogspot.com/2009/10/groovy-goodness-reading-url-content.html
 * https://imediava.wordpress.com/2011/08/18/web-scraping-with-groovy-1-of-3/
 * https://imediava.wordpress.com/2011/09/24/web-scraping-with-groovy-3-of-3/
+
+## Related
+* [Downloading Resources](downloading-resources)
