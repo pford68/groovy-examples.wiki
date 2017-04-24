@@ -16,6 +16,11 @@ URL penny = new URL('http://tankian99.files.wordpress.com/2011/08/kaley_cuoco_by
 new File('/tmp/penny.jpg') << penny.openStream()
 ```
 
+Downloading the Kibana distribution:
+```groovy
+URL resource = new URL('https://artifacts.elastic.co/downloads/kibana/kibana-5.3.1-darwin-x86_64.tar.gz')
+new File('/Users/philip/Downloads/test/kibana.tar.gz') << resource.openStream()
+```
 
 
 ### Saving Web Page Content To A File
