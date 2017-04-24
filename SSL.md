@@ -27,6 +27,7 @@ new HTTPBuilder( 'https://twitter.com' ).with {
 * http://stackoverflow.com/questions/3242335/how-to-use-ssl-with-a-self-signed-certificate-in-groovy
 * http://stackoverflow.com/questions/11638005/is-there-an-easier-way-to-tell-httpbuilder-to-ignore-an-invalid-cert?rq=1
 * http://humbleprogrammer.wikidot.com/groovy-ssl
+* http://stackoverflow.com/questions/32332326/enable-java-groovy-url-connection-to-ignore-ssl-cert-errors-w-o-setting-setdefau
 
 ## Notes
 1. <a name="httpbuilder"></a> Using HTTPBuilder, I received RuntimeExceptions stating that commons-lang:2.4 could not be downloaded.  I resolved these by **both** deleting commons-lang from ~/.m2 **and** deleting ~/.groovy/grapes. See [this article](http://stackoverflow.com/questions/31498714/cannot-install-httpbuilder) for more information.
