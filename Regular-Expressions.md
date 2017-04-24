@@ -94,3 +94,4 @@ Another example (using the paragraph and time Matcher from above) showing how to
 
 ## References
 * http://naleid.com/blog/2008/05/19/dont-fear-the-regexp
+* http://mrhaki.blogspot.com/2009/09/groovy-goodness-matchers-for-regular.html
