@@ -24,3 +24,4 @@ new File("output.xml") << new URL ("http://some.url/some/path.xml").getText()
 
 ## Related
 * [I/O](io)
+* [Web Scraping](web-scraping)
