@@ -1,5 +1,7 @@
 ## Examples
 
+In short, you open a stream from a URL, using `URL.openStream()`, then send the output to a local File object.
+
 ### Downloading A File
 
 ```groovy
