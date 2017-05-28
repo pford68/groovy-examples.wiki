@@ -32,6 +32,7 @@ assert 'We can also use writers to add contents.' == file3.text
 ```
  
 ### Using Reader
+```groovy
 def file2 = new File('groovy2.txt')
 // Or with a reader:
 count = 0
@@ -50,6 +51,7 @@ file2.withReader { reader ->
 }
 ```
 
+
 ### Using a Filter
 ```groovy 
 def file1 = new File('groovy1.txt')
@@ -58,9 +60,13 @@ def file1 = new File('groovy1.txt')
 sw = new StringWriter()
 file1.filterLine(sw) { it =~ /Groovy/ }
 assert 'Working with files the Groovy way is easy.\r\n' == sw.toString()
- 
-// We can look for files in the directory with different methods.
-// See for a complete list the File GDK documentation.
+```
+
+## Retrieving Files 
+We can look for files in the directory with different methods.
+For a complete list, see the File GDK documentation.
+
+```groovy
 files = []
 new File('.').eachFileMatch(~/^groovy.*\.txt$/) { files << it.name }
 assert ['groovy1.txt', 'groovy2.txt', groovy3.txt'] == files
