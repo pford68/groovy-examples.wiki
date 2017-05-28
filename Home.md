@@ -29,7 +29,7 @@ It means that datatype or return type of a property/function/method is unspecifi
 
 ## Functions
 * Can be invoked without parentheses around the parameter list.
-* Can take default parameters.
+* Can take default parameters:
    ```groovy
    def say(msg = 'Hello', name = 'world') {
      "$msg $name!"
