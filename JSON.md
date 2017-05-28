@@ -48,6 +48,21 @@ def json = JsonOutput.toJson([ new Person(name: 'John'), new Person(name: 'Max')
 assert json == '[{"name":"John"},{"name":"Max"}]'
 ```
 
+### Writing to a File
+To write the JSON to a file, simply send the JSON string from `JsonOutput.toJson()` to a file the same way you would any text.
+
+#### Appending to a file
+```groovy
+new File('json.txt') << JsonOutput.toJson(json)
+```
+
+#### Overwriting a file
+Use `File.write()` and use the JSON string as input.
+
+```groovy
+new File('json.txt').write(JsonOutput.prettyPrint(JsonOutput.toJson(json)))
+```
+
 ### Formatting
 The JSON String returned by `JsonOutput.toJson()` is all on one line, unformatted.  To format to be readable, send
 the output of `toJson()` to `JsonOutput.prettyPrint()`
