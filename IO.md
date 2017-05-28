@@ -63,7 +63,7 @@ assert 'Working with files the Groovy way is easy.\r\n' == sw.toString()
 ```
 
 ## Retrieving Files 
-We can look for files in the directory with different methods.
+We can look for files in a directory with different methods.
 For a complete list, see the File GDK documentation.
 
 ```groovy
