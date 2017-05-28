@@ -2,3 +2,6 @@ There isn't much to say here.  Groovy has the usual structures from other C-base
 
 ## The `switch` statement
 TBD
+
+## The `for loop`
+TBD
