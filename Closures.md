@@ -34,3 +34,26 @@ Closures can be invoked like any other function:
 ```groovy
 closureName(<params...>)
 ```
+
+## Closures as Parameters
+For a function/closure to take a Closure as a parameter, that parameter must be declared as the Closure datatype.[1](#closure-param-caveat)
+
+Example
+```groovy
+private defaultResponseHandler = { resp, reader ->
+   assert resp.status == 200
+   println "My response handler got response: ${resp.statusLine}"
+   println "Response length: ${resp.headers.'Content-Length'}"
+   System.out << reader // print response reader
+}
+
+void fetchContent(String path, Closure c = defaultResponseHandler){
+    connect path, TEXT, c
+}
+```
+
+In this case, from my HttpClient, I make the Closure parameter optional by giving it a default value.  In either case, the closure works as a callback.
+
+
+## Notes
+1. <a name="closure-param-caveat"></a>Actually "must be declared" may be too strong.  Perhaps `def` would work.
