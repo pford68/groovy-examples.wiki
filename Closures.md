@@ -68,6 +68,14 @@ void fetchContent(String path, Closure c = defaultResponseHandler){
 In this case, from my HttpClient, I make the Closure parameter optional by giving it a default value.  In either case, the closure works as a callback.
 
 
+## Delegation
+### `Owner`, `delegate`, and `this`
+To understand the concept of delegate, we must first explain the meaning of this inside a closure. A closure actually defines 3 distinct things:
+
+* `this` corresponds to the enclosing class where the closure is defined
+* `owner` corresponds to the enclosing object where the closure is defined, which may be either a class or a closure
+* `delegate` corresponds to a third party object where methods calls or properties are resolved whenever the receiver of the message is not defined
+
 
 ## References
 * http://groovy-lang.org/closures.html
