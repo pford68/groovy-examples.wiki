@@ -70,11 +70,12 @@ In this case, from my HttpClient, I make the Closure parameter optional by givin
 
 ## Delegation
 ### `Owner`, `delegate`, and `this`
-To understand the concept of delegate, we must first explain the meaning of this inside a closure. A closure actually defines 3 distinct things:
+To understand the concept of delegates, we must first understand the meaning of `this` inside a closure. A closure actually defines 3 distinct things:
 
-* `this` corresponds to the enclosing class where the closure is defined
-* `owner` corresponds to the enclosing object where the closure is defined, which may be either a class or a closure
-* `delegate` corresponds to a third party object where methods calls or properties are resolved whenever the receiver of the message is not defined
+* `this`, which corresponds to the enclosing class where the closure is defined
+* `owner`, which corresponds to the enclosing object where the closure is defined, which may be either a class or a closure
+* `delegate`, which corresponds to a third party object where methods calls or properties are resolved whenever the receiver of the message is not defined
+
 
 
 ## References
