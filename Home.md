@@ -1,5 +1,14 @@
 # Enough Groovy to be dangerous
 
+## Contents
+* [Basics](#basics)
+* [Default Imports](#default-imports)
+* [The `def` keyword](#the-def-keyword)
+* [Functions](#functions)
+* [Operators](#operators)
+   * [Object Equality](#object-equality)
+* [Notes](#notes)
+
 ## Basics
 * Very similar to Java, but less verbose.
 * Runs on the JVM, and Groovy scripts can use Java classes.
@@ -50,7 +59,7 @@ A more concise ternary operator: `?:`
 
 ### Equality
 #### Object Equality
-The `==` operator works with object equality as well.  Groovy overloads the == operator and maps it to the `equals()` method.[1](#object-equality)
+The `==` operator works with object equality as well.  Groovy overloads the == operator and maps it to the `equals()` method.[1](#object-equality-note)
 
 * This is very different from Java, so when developers are switching back and forth between Groovy and Java mistakes are bound to happen. In Java we use the `==` operator to see if variables are referring to the same object instance. 
 * In Groovy we use the `==` operator to see if two objects are the same, in Java we would use the `equals()` method for this. 
@@ -75,4 +84,4 @@ def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 * To assign package (default) visibility to a class or method, you must annotate it with `@PackageScope`.
 
 ## Notes
-1. <a name="object-equality"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
+1. <a name="object-equality-note"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
