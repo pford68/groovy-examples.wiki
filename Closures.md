@@ -77,6 +77,10 @@ To understand the concept of delegates, we must first understand the meaning of 
 * `delegate`, which corresponds to a third party object where methods calls or properties are resolved whenever the receiver of the message is not defined
 
 
+## Functional Programming
+### Currying
+### Memoization
+
 
 ## References
 * http://groovy-lang.org/closures.html
