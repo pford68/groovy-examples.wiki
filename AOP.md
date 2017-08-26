@@ -1,3 +1,5 @@
+Groovy, a JVM dynamic language with a Java-like syntax, sports impressively powerful features that make mimicking AOP a breeze. 
+
 ## Example
 I used the example below in a unit test.  I had a custom `FileDecorator` class that wrapped a `File` object.  I wanted to avoid writes to files during the unit test.   The code below overrides the behavior of all instances of the original class, and intercepts calls to the `write()`, `getText()`, and `renameTo()` methods, redirecting them to a datastore (a map) instead of to the File object and the file system.  
 
@@ -60,3 +62,4 @@ class Proxy extends DelegatingMetaClass {
 
 ## References
 * http://larmog.github.io/2014/08/18/simple-groovy-aop-using-mop/
+* https://www.infoq.com/articles/aop-with-groovy
