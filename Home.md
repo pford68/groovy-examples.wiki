@@ -48,6 +48,16 @@ It means that datatype or return type of a property/function/method is unspecifi
 ### The Elvis Operator
 A more concise ternary operator: `?:`
 
+### Equality
+#### Object Equality
+The `==` operator works with object equality as well.  Groovy overloads the == operator and maps it to the `equals()` method.[1](#object-equality)
+
+* This is very different from Java, so when developers are switching back and forth between Groovy and Java mistakes are bound to happen. In Java we use the `==` operator to see if variables are referring to the same object instance. 
+* In Groovy we use the `==` operator to see if two objects are the same, in Java we would use the `equals()` method for this. 
+* To test if two variables are referring to the same object instance in Groovy we use the `is()` method. 
+* The `!=` operator is also overloaded and maps to the `!equals()` statement. 
+
+
 ```groovy
 def sampleText
  
@@ -63,3 +73,6 @@ def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 * Everything has `public` visibility by default.  
    * This means that if you omit the visibility modifier for a class/method, the visibility is `public`.
 * To assign package (default) visibility to a class or method, you must annotate it with `@PackageScope`.
+
+## Notes
+1. <a name="object-equality"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
