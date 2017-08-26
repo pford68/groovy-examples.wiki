@@ -55,5 +55,10 @@ void fetchContent(String path, Closure c = defaultResponseHandler){
 In this case, from my HttpClient, I make the Closure parameter optional by giving it a default value.  In either case, the closure works as a callback.
 
 
+
+## References
+* http://groovy-lang.org/closures.html
+
+
 ## Notes
 1. <a name="closure-param-caveat"></a>Actually "must be declared" may be too strong.  Perhaps `def` would work.
