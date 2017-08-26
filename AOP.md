@@ -1,4 +1,6 @@
 ## Example
+I used the example below in a unit test.  The code below overrides the behavior of all instances of the original class, and intercepts calls to the `write()`, `getText()`, and `renameTo()` methods.
+
 ```groovy
 class Proxy extends DelegatingMetaClass {
 
