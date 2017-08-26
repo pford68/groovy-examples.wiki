@@ -1,0 +1,60 @@
+## Example
+```groovy
+class Proxy extends DelegatingMetaClass {
+
+  def data = [:]
+
+  Proxy(final Class cls) {
+      	super(cls)
+      	initialize()
+  }
+
+  public Object invokeMethod(Object obj, String method, Object[] args) {
+      	String cls = obj.class.simpleName
+      	println "before: $cls.$method, args:$args -->"
+      	def val = null
+
+        // Creating a map of instance data, with the absolute path of
+        // the wrapped File as the key.
+  	    if (!data.get(obj.cmp.getAbsolutePath())){
+  	       data.put(obj.cmp.getAbsolutePath(), [
+  	          text:obj.text
+  	       ])
+  	    }
+
+        // Advising only the write, getText, and renameTo methods
+      	if (method == 'write'){
+			data.put(obj.cmp.getAbsolutePath(), [text: args[0]])
+			return obj
+      	} else if (method == 'getText'){
+			def text = data[obj.cmp.getAbsolutePath()].text
+			println "[getText]\n$text"
+			return text
+      	} else if (method == 'renameTo'){
+      	    def text = data[obj.cmp.getAbsolutePath()].text
+      	    obj.cmp = new File(args[0])
+      	    data.put(obj.cmp.getAbsolutePath(),  [ text: text ])
+      	    return data[obj.cmp.getAbsolutePath()]
+      	} else if (method == 'readLines'){
+      		return data[obj.cmp.getAbsolutePath()].text.split('\n')
+      	} else {
+	      	try {
+	          	val = super.invokeMethod(obj, method, args)
+	      	} catch(Exception e) {
+	          	println "after: $cls.$method, has thrown:$e <--"
+	          	throw e
+	      	}
+      	}
+      	println "after: $cls.$method, return value:$val <--"
+      	return val;
+  	}
+
+  	def static setClass(Class cls) {
+      	cls.metaClass = new Proxy(cls)
+  }
+}
+
+```
+
+## References
+* http://larmog.github.io/2014/08/18/simple-groovy-aop-using-mop/
