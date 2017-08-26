@@ -3,6 +3,7 @@ Groovy closures are true closures, with access to the variables in the context i
 They are:
 * Contained in braces
 * They are functions.
+* But they are also instances of the Closure class.
 * Used in callbacks
 * The default parameter (if you do not provide parameters) is `it`.
 
@@ -13,6 +14,7 @@ They are:
    ``` 
 
 They can be used a lot like lambdas, passed as parameters to another function.  (In other words, they are first-class objects.) But the Groovy documentation insists that they should not be thought of as lambdas.
+
 
 ## Syntax
 
@@ -28,11 +30,22 @@ They can be used a lot like lambdas, passed as parameters to another function.  
 * The code body begins on the next line.
 * The output of the last line is the return value, with or without the `return` statement.
 
+## Closures vs. Lambdas
+Closures are instances of the Closure class, making them very different from Java 8 lambdas.
+
+
 ## Invoking Closures
 Closures can be invoked like any other function:
 
 ```groovy
 closureName(<params...>)
+```
+
+Alternatively, closures can be invoked with the `call` method of the Closure class:
+```groovy
+def c = { 123 }          // returns 123
+assert c() == 123        // true
+assert c.call()  == 123  // true
 ```
 
 ## Closures as Parameters
