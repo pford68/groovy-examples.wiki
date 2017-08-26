@@ -7,6 +7,7 @@
 * [Functions](#functions)
 * [Operators](#operators)
    * [Object Equality](#object-equality)
+* [Visibility](#visibility)
 * [Notes](#notes)
 
 ## Basics
