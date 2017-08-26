@@ -13,7 +13,7 @@ They are:
    }
    ``` 
 
-They can be used a lot like lambdas, passed as parameters to another function.  (In other words, they are first-class objects.) But the Groovy documentation insists that they should not be thought of as lambdas.
+Syntactically, they look a lot like lambdas, and they can be passed as parameters to another function.  (In other words, they are first-class objects.)  However, closures are instances of the `Closure` class, making them very different from Java 8 lambdas.  In addition, [delegation](#delegation) is a key concept in Groovy closures which has no equivalent in lambdas. The ability to change the delegate or change the delegation strategy of closures make it possible to design beautiful domain specific languages (DSLs) in Groovy.
 
 
 ## Syntax
@@ -29,9 +29,6 @@ They can be used a lot like lambdas, passed as parameters to another function.  
 * Parameters, if present, are listed (comma-separated) immediately after the first brace, on the first line of the closure, and followed by a arrow.  
 * The code body begins on the next line.
 * The output of the last line is the return value, with or without the `return` statement.
-
-## Closures vs. Lambdas
-Closures are instances of the Closure class, making them very different from Java 8 lambdas.
 
 
 ## Invoking Closures
