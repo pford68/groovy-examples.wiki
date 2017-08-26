@@ -1,5 +1,5 @@
 ## Example
-I used the example below in a unit test.  The code below overrides the behavior of all instances of the original class, and intercepts calls to the `write()`, `getText()`, and `renameTo()` methods.
+I used the example below in a unit test.  I had a custom `FileDecorator` class that wrapped a `File` object.  I wanted to avoid writes to files during the unit test.   The code below overrides the behavior of all instances of the original class, and intercepts calls to the `write()`, `getText()`, and `renameTo()` methods, redirecting them to a datastore (a map) instead of to the File object and the file system.  
 
 ```groovy
 class Proxy extends DelegatingMetaClass {
