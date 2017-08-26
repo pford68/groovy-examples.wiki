@@ -4,6 +4,8 @@
 * [Syntax](#syntax)
 * [Invocation](#invoking-closures)
 * [Parameters](#parameters)
+   * [Implicit Parameter](#implicit-parameter)
+   * [Varargs](#varargs)
 * [Closures as Parameters](#closures-as-parameters)
 * [Delegation](#delegation)
 * [Functional Programming](#functional-programming)
@@ -69,7 +71,7 @@ Parameters of closures follow the same principle as parameters of regular method
 
 In addition, parameters are separated by commas.
 
-### Implicit Parameters
+### Implicit Parameter
 When a closure does not explicitly define a parameter list (using ->), a closure always defines an implicit parameter, named `it`. 
 
 ```groovy
@@ -89,6 +91,21 @@ def magicNumber = { -> 42 }
 
 // this call will fail because the closure doesn't accept any argument
 magicNumber(11)
+```
+
+### Varargs
+It is possible for a closure to declare variable arguments like any other method. Varargs methods are methods that can accept a variable number of arguments if the last parameter is of variable length (or is an array):
+
+```groovy
+def concat1 = { String... args -> args.join('') }           
+assert concat1('abc','def') == 'abcdef'                     
+def concat2 = { String[] args -> args.join('') }            
+assert concat2('abc', 'def') == 'abcdef'
+
+def multiConcat = { int n, String... args ->                
+    args.join('')*n
+}
+assert multiConcat(2, 'abc','def') == 'abcdefabcdef'
 ```
 
 
@@ -119,6 +136,7 @@ To understand the concept of delegates, we must first understand the meaning of 
 * `this`, which corresponds to the enclosing class where the closure is defined
 * `owner`, which corresponds to the enclosing object where the closure is defined, which may be either a class or a closure
 * `delegate`, which corresponds to a third party object where methods calls or properties are resolved whenever the receiver of the message is not defined
+
 
 
 ## Functional Programming
