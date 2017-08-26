@@ -61,6 +61,37 @@ assert c() == 123        // true
 assert c.call()  == 123  // true
 ```
 
+## Parameters
+Parameters of closures follow the same principle as parameters of regular methods:
+* an _optional_ type
+* a name
+* an _optional_ default value
+
+In addition, parameters are separated by commas.
+
+### Implicit Parameters
+When a closure does not explicitly define a parameter list (using ->), a closure always defines an implicit parameter, named `it`. 
+
+```groovy
+def greeting = { "Hello, $it!" }
+assert greeting('Patrick') == 'Hello, Patrick!'
+
+// The closure above is strictly equivalent to this one:
+def greeting = { it -> "Hello, $it!" }
+assert greeting('Patrick') == 'Hello, Patrick!'
+```
+
+If you want to declare a closure which accepts no argument and must be restricted to calls without arguments, then you must declare it with an explicit empty argument list:
+
+```groovy
+// Declaring a closure with no parameters allowed.
+def magicNumber = { -> 42 }
+
+// this call will fail because the closure doesn't accept any argument
+magicNumber(11)
+```
+
+
 ## Closures as Parameters
 For a function/closure to take a Closure as a parameter, that parameter must be declared as the Closure datatype.[1](#closure-param-caveat)
 
