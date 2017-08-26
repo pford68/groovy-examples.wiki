@@ -1,3 +1,16 @@
+## Contents
+* [Summary](#summary)
+* [Comparison to Lambdas](#closures-vs-lambdas)
+* [Syntax](#syntax)
+* [Invocation](#invoking-closures)
+* [Parameters](#parameters)
+* [Closures as Parameters](#closures-as-parameters)
+* [Delegation](#delegation)
+* [Functional Programming](#functional-programming)
+* [References](#references)
+* [Notes](#notes)
+
+
 ## Summary
 Groovy closures are true closures, with access to the variables in the context in which they are defined.
 They are:
