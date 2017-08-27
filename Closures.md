@@ -245,8 +245,10 @@ class NestedClosures {
 * Again, as with `this`, if the closure is defined in a inner class, `owner` in the closure will return the inner class, not the top-level one.
 
 
-### Delegate of a closure
-The delegate of a closure can be accessed by using the `delegate` property or calling the `getDelegate` method. It is a powerful concept for building domain specific languages in Groovy. While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use. By default, the delegate is set to `owner`.
+### The Delegate of a closure
+* The delegate of a closure can be accessed by using the `delegate` property or calling the `getDelegate` method. * It is a powerful concept for building domain specific languages in Groovy. 
+* While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use. 
+* By default, the delegate is set to `owner`.
 
 ```groovy
 class Enclosing {
