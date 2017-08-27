@@ -1,3 +1,9 @@
+## Contents
+* [Syntax](#syntax)
+* [Properties](#properties)
+* [Constructors](#constructors)
+* [Scripts vs. Classes](#scripts-vs-classes)
+
 ## Syntax
 * Declared just like Java
 * Omitting the access modifier gives the class **public** visibility.
@@ -68,6 +74,15 @@ println 'Groovy world!'
 
 * A script is always compiled into a class. The Groovy compiler will compile the class for you, with the body of the script copied into a run method.[3](#after-script-compiled)
 * If the script is in a file, then the base name of the file is used to determine the name of the generated script class. For example, if the name of the file is Main.groovy, then the script class is going to be Main.
+* Variables in a script do not require a type defination.
+  ```groovy 
+   // This is legal, and equivalent to using "int" to declare the variables.
+   x = 1
+   y = 2
+   assert x+y == 3
+   ```
+* Scripts can have methods/functions.
+* Methods and functions can be mixed with immediate code.
 
 
 
