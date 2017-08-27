@@ -9,6 +9,7 @@
 * [Closures as Parameters](#closures-as-parameters)
 * [Delegation](#delegation)
    * [`this`](#the-meaning-of-this)
+   * [`owner`](#the-owner-of-a-closure)
 * [Functional Programming](#functional-programming)
    * [Currying](#currying)
    * [Memoization](#memoization)
