@@ -2,6 +2,9 @@
 * Declared just like Java
 * Omitting the access modifier gives the class **public** visibility.
 
+## Properties
+* In Groovy, getters and setters are automatically generated for class members.
+
 ## Constructors
 * Can be overloaded.
 * Formal parameters do not need types.
@@ -48,6 +51,7 @@ PersonConstructor person3 = ['Marie', 3]
 ## References
 * http://groovy-lang.org/objectorientation.html
 * http://groovy-lang.org/style-guide.html#_initializing_beans_with_named_parameters_and_the_default_constructor
+* http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfYiBvZ
 
 ## Notes
 1. <a name="named_actual_parameters"></a>http://groovy-lang.org/objectorientation.html#_constructors
