@@ -186,7 +186,61 @@ class NestedClosures {
 
 * In general, you will want to use the shortcut `this` notation.
 * If the closure is defined in a inner class, `this` in the closure will return the inner class, not the top-level one.
+* The code inside the closure can call methods of the enclosing class through `this`.
+   ```groovy
+   class Person {
+       String name
+       int age
+       String toString() { "$name is $age years old" }
 
+       String dump() {
+           def cl = {
+               String msg = this.toString()               
+               println msg
+               msg
+           }
+           cl()
+       }
+   }
+   def p = new Person(name:'Janice', age:74)
+   assert p.dump() == 'Janice is 74 years old'
+   ```
+
+### The Owner of a Closure
+The _owner_ of a closure is very similar to the definition of `this` in a closure with a subtle difference: `owner` will return the direct enclosing object, be it a closure or a class:
+```groovy
+class Enclosing {
+    void run() {
+        def whatIsOwnerMethod = { getOwner() }               
+        assert whatIsOwnerMethod() == this      // true               
+        def whatIsOwner = { owner }                          
+        assert whatIsOwner() == this            // true                   
+    }
+}
+
+// Again, as with "this", if the closure is defined in a inner class,
+// "owner" in the closure will return the inner class, not the top-level one
+class EnclosedInInnerClass {
+    class Inner {
+        Closure cl = { owner }                               
+    }
+    void run() {
+        def inner = new Inner()
+        assert inner.cl() == inner                           
+    }
+}
+class NestedClosures {
+    void run() {
+        def nestedClosures = {
+            def cl = { owner }                               
+            cl()
+        }
+        assert nestedClosures() == nestedClosures            
+    }
+}
+```
+* In general, you will want to use the shortcut `owner` notation, instead of `getOwner()`.
+* Again, as with `this`, if the closure is defined in a inner class, `owner` in the closure will return the inner class, not the top-level one.
 
 
 ## Functional Programming
