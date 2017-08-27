@@ -250,6 +250,8 @@ class NestedClosures {
 * While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use. 
 * By default, the delegate is set to `owner`.
 
+#### Assigning an object to the delegate property is like assigning a function to an object property in JavaScript
+The delegate achieves the same effect that we have in JavaScript when we assign a function to properties of multiple objects:  we can call the method on each of the object, and the meaning of `this` will vary depending on the object that the method belongs to.  In the case of Groovy, however, we assign a new object to the delegate property of the Closure:
 ```groovy
 class Enclosing {
     void run() {
