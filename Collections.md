@@ -5,6 +5,7 @@
 ```
 * The list items are separated by commas within brackets. 
 * To create an empty list, assign empty brackets to a reference.
+* Use the `<<` leftShift operator to append elements to a list.
 
 ## Maps
 
@@ -39,6 +40,42 @@ personAgeMap.'Tim' = 55
 // Lastly, you can add entries coming from another map. You can push entries from one map to another, for example:
 personAgeMap << [Michael:29]
 ```
+
+## Arrays
+Groovy reuses the list notation for arrays, but to make such literals arrays, you need to explicitly define the type of the array through coercion or type declaration.
+
+```groovy
+//Define an array of strings using explicit variable type declaration
+String[] arrStr = ['Ananas', 'Banana', 'Kiwi']  
+
+assert arrStr instanceof String[]    
+assert !(arrStr instanceof List)
+
+// Alternatively, create an array of ints with the as operator
+def numArr = [1, 2, 3] as int[]      
+
+assert numArr instanceof int[]       
+assert numArr.size() == 3
+
+// You can also create multi-dimensional arrays:
+def matrix3 = new Integer[3][3]  // You can define the bounds of a new array     
+assert matrix3.size() == 3
+
+Integer[][] matrix2     // Or declare an array without specifying its bounds                
+matrix2 = [[1, 2], [3, 4]]
+assert matrix2 instanceof Integer[][]
+```
+
+* Access to elements of an array follows the same notation as for lists:
+  ```groovy
+  String[] names = ['Cédric', 'Guillaume', 'Jochen', 'Paul']
+  assert names[0] == 'Cédric'    // Retrieve the first element of the array
+
+  names[2] = 'Blackdrag'    // Set the value of the third element of the array to a new value      
+  assert names[2] == 'Blackdrag'
+  ```
+
+* Java’s array initializer notation is not supported by Groovy:  the curly braces can be misinterpreted with the notation of Groovy closures.
 
 ## References
 * http://grails.asia/groovy-add-to-map
