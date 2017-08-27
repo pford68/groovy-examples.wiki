@@ -10,7 +10,7 @@
 * [Delegation](#delegation)
    * [`this`](#the-meaning-of-this)
    * [`owner`](#the-owner-of-a-closure)
-   * ['delegate'](#the-delegate-of-a-closure)
+   * [`delegate`](#the-delegate-of-a-closure)
 * [Functional Programming](#functional-programming)
    * [Currying](#currying)
    * [Memoization](#memoization)
