@@ -98,10 +98,13 @@ It is possible for a closure to declare variable arguments like any other method
 
 ```groovy
 def concat1 = { String... args -> args.join('') }           
-assert concat1('abc','def') == 'abcdef'                     
+assert concat1('abc','def') == 'abcdef'    
+
+// The same behavior is directly available if the args parameter is declared as an array                 
 def concat2 = { String[] args -> args.join('') }            
 assert concat2('abc', 'def') == 'abcdef'
 
+// Again, varargs work as long as the last parameter is an array or an explicit varags type
 def multiConcat = { int n, String... args ->                
     args.join('')*n
 }
