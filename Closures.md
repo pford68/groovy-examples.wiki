@@ -8,7 +8,10 @@
    * [Varargs](#varargs)
 * [Closures as Parameters](#closures-as-parameters)
 * [Delegation](#delegation)
+   * [`this`](#the-meaning-of-this)
 * [Functional Programming](#functional-programming)
+   * [Currying](#currying)
+   * [Memoization](#memoization)
 * [References](#references)
 * [Notes](#notes)
 
