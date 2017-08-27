@@ -7,6 +7,7 @@
 * [Functions](#functions)
 * [Operators](#operators)
    * [Object Equality](#object-equality)
+* [Truth](#truth)
 * [Visibility](#visibility)
 * [References](#references)
 * [Notes](#notes)
@@ -54,6 +55,7 @@ It means that datatype or return type of a property/function/method is unspecifi
    assert 'Hi world!' == say('Hi')
    assert 'Howdy, mrhaki!' == say('Howdy,', 'mrhaki')
    ```
+* The `return` statement is optional.  If it is omitted, the last expression in the function body is returned.
 
 
 ## Operators
@@ -94,6 +96,8 @@ assert myInt == newInt
 assert myInt != different
 ```
 
+## Truth
+TBD
 
 ## Visibility
 * Everything has `public` visibility by default.  
@@ -103,6 +107,7 @@ assert myInt != different
 ## References
 * [Groovy vs. Java](http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfE2V8f)
 * [Operators](http://docs.groovy-lang.org/latest/html/documentation/core-operators.html)
+* http://groovy-lang.org/semantics.html#_optional_return_keyword
 
 ## Notes
 1. <a name="object-equality-note"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
