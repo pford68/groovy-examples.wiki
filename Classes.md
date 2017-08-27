@@ -47,11 +47,31 @@ def person2 = ['Marie', 2] as PersonConstructor
 PersonConstructor person3 = ['Marie', 3]     
 ```
 
+## Scripts vs. Classes
+Groovy supports both scripts and classes. 
+
+A class like this:
+```groovy
+// Main.groovy
+Main.groovy
+class Main {                                    
+    static void main(String... args) {          
+        println 'Groovy world!'                 
+    }
+}
+```
+
+...can be written instead like this:
+```groovy
+println 'Groovy world!'
+```
+
 
 ## References
 * http://groovy-lang.org/objectorientation.html
 * http://groovy-lang.org/style-guide.html#_initializing_beans_with_named_parameters_and_the_default_constructor
 * http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfYiBvZ
+* http://groovy-lang.org/structure.html#_scripts_versus_classes
 
 ## Notes
 1. <a name="named_actual_parameters"></a>http://groovy-lang.org/objectorientation.html#_constructors
