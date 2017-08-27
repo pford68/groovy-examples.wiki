@@ -50,16 +50,66 @@ assert result == "number"
 * Class case values match if the switch value is an instance of the class.
 * Regular expression case values match if the `toString()` representation of the switch value matches the regex.
 * Collection case values match if the switch value is contained in the collection. This also includes ranges (since they are Lists).
-* Closure case values match if the calling the closure returns a result which is true according to the Groovy truth.
-* If none of the above are used then the case value matches if the case value equals the switch value.[1](#closure-case-value)
+* Closure case values match if the calling the closure returns a result which is true according to the Groovy truth.[1](#closure-case-value)
+* If none of the above are used then the case value matches if the case value equals the switch value.
   
 
 
-## The `for loop`
-TBD
+## The `for` loop
+Groovy supports the classic for-loop, and the newer Java `for in` loop `for (String x : strings){...}`.
+
+## The `for in` loop
+Groovy's `for` loop also has a `for...in` variety which can work with arrays, collections, ranges, maps, etc.
+```groovy
+// iterate over a range
+def x = 0
+for ( i in 0..9 ) {
+    x += i
+}
+assert x == 45
+
+// iterate over a list
+x = 0
+for ( i in [0, 1, 2, 3, 4] ) {
+    x += i
+}
+assert x == 10
+
+// iterate over an array
+def array = (0..4).toArray()
+x = 0
+for ( i in array ) {
+    x += i
+}
+assert x == 10
+
+// iterate over a map
+def map = ['abc':1, 'def':2, 'xyz':3]
+x = 0
+for ( e in map ) {
+    x += e.value
+}
+assert x == 6
+
+// iterate over values in a map
+x = 0
+for ( v in map.values() ) {
+    x += v
+}
+assert x == 6
+
+// iterate over the characters in a string
+def text = "abc"
+def list = []
+for (c in text) {
+    list.add(c)
+}
+assert list == ["a", "b", "c"]
+```
 
 ## References
 * http://groovy-lang.org/semantics.html#_switch_case
+* http://groovy-lang.org/semantics.html#_looping_structures
 
 ## Notes
 1. <a name="closure-case-value"></a>When using a closure case value, the default `it` parameter is actually the switch value (in the example above, variable `x`).
