@@ -136,9 +136,53 @@ In this case, from my HttpClient, I make the Closure parameter optional by givin
 ### `Owner`, `delegate`, and `this`
 To understand the concept of delegates, we must first understand the meaning of `this` inside a closure. A closure actually defines 3 distinct things:
 
-* `this`, which corresponds to the enclosing class where the closure is defined
-* `owner`, which corresponds to the enclosing object where the closure is defined, which may be either a class or a closure
+* `this`, which corresponds to the current instance of the _enclosing class_ where the closure is defined
+* `owner`, which corresponds to the enclosing object where the closure is defined, which may be either an instance of class or a closure
 * `delegate`, which corresponds to a third party object where methods calls or properties are resolved whenever the receiver of the message is not defined
+
+### The meaning of `this`
+In a closure, calling `getThisObject` will also return the current instance of the _enclosing class_ where the closure is defined. It is equivalent to using an explicit `this`:
+
+```groovy
+class Enclosing {
+    void run() {
+        def whatIsThisObject = { getThisObject() }    
+        // calling the closure will return the instance of Enclosing where the the closure is defined
+        assert whatIsThisObject() == this           // true      
+        // Equivalent to whatIsThisObject above    
+        def whatIsThis = { this }                           
+        assert whatIsThis() == this                 // true                         
+    }
+}
+
+// If the closure is defined in an inner class, 
+// "this" returns the inner class, not the top-level one.
+class EnclosedInInnerClass {
+    class Inner {
+        Closure cl = { this }                               
+    }
+    void run() {
+        def inner = new Inner()
+        assert inner.cl() == inner                          
+    }
+}
+
+// Nested closures
+class NestedClosures {
+    void run() {
+        def nestedClosures = {
+            // Here, in the closure named `cl`, `this` corresponds to the closest outer class, 
+            // not the enclosing closure!
+            def cl = { this }                               
+            cl()
+        }
+        assert nestedClosures() == this    // true:  "this" is the instance of the NestedClosures class, not the nestedClosures method.                  
+    }
+}
+```
+
+* In general, you will want to use the shortcut `this` notation.
+* If the closure is defined in a inner class, `this` in the closure will return the inner class, not the top-level one.
 
 
 
