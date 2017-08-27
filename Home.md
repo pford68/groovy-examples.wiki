@@ -98,5 +98,8 @@ assert myInt != different
    * This means that if you omit the visibility modifier for a class/method, the visibility is `public`.
 * To assign package (default) visibility to a class or method, you must annotate it with `@PackageScope`.
 
+## References
+* [Operators](http://docs.groovy-lang.org/latest/html/documentation/core-operators.html)
+
 ## Notes
 1. <a name="object-equality-note"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
