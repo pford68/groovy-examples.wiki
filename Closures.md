@@ -10,6 +10,7 @@
 * [Delegation](#delegation)
    * [`this`](#the-meaning-of-this)
    * [`owner`](#the-owner-of-a-closure)
+   * ['delegate'](#the-delegate-of-a-closure)
 * [Functional Programming](#functional-programming)
    * [Currying](#currying)
    * [Memoization](#memoization)
@@ -242,6 +243,40 @@ class NestedClosures {
 ```
 * In general, you will want to use the shortcut `owner` notation, instead of `getOwner()`.
 * Again, as with `this`, if the closure is defined in a inner class, `owner` in the closure will return the inner class, not the top-level one.
+
+
+### Delegate of a closure
+The delegate of a closure can be accessed by using the `delegate` property or calling the `getDelegate` method. It is a powerful concept for building domain specific languages in Groovy. While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use. By default, the delegate is set to `owner`.
+
+```groovy
+class Enclosing {
+    void run() {
+        def cl = { getDelegate() }                          
+        def cl2 = { delegate }                              
+        assert cl() == cl2()        // true                             
+        assert cl() == this         // true                               
+        def enclosed = {
+            { -> delegate }.call()                          
+        }
+        assert enclosed() == enclosed   // true:  in nested closures, the delegate == the owner                    
+    }
+}
+```
+
+* In nested closures, the delegate will correspond to the owner.
+
+The delegate of a closure can be changed to any object. Let’s illustrate this by creating two classes which are not subclasses of each other but both define a property called name:
+```groovy
+class Person {
+    String name
+}
+class Thing {
+    String name
+}
+
+def p = new Person(name: 'Norman')
+def t = new Thing(name: 'Teapot')
+```
 
 
 ## Functional Programming
