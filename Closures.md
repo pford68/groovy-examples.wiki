@@ -245,31 +245,32 @@ class NestedClosures {
 * Again, as with `this`, if the closure is defined in a inner class, `owner` in the closure will return the inner class, not the top-level one.
 
 
-### The Delegate of a closure
-* The delegate of a closure can be accessed by using the `delegate` property or calling the `getDelegate` method. * It is a powerful concept for building domain specific languages in Groovy. 
-* While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use. 
+### The Delegate of a closure 
+The delegate  is a powerful concept for building domain specific languages in Groovy. 
+While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use.  Assign an object to the `delegate` property of the closure to set or to change the delegate.
+* The delegate of a closure can be accessed by using the `delegate` property or calling the `getDelegate` method. 
 * By default, the delegate is set to `owner`.
-
-#### Assigning an object to the delegate property is like assigning a function to an object property in JavaScript
-The delegate achieves the same effect that we have in JavaScript when we assign a function to properties of multiple objects:  we can call the method on each of the object, and the meaning of `this` will vary depending on the object that the method belongs to.  In the case of Groovy, however, we assign a new object to the delegate property of the Closure:
-```groovy
-class Enclosing {
-    void run() {
-        def cl = { getDelegate() }                          
-        def cl2 = { delegate }                              
-        assert cl() == cl2()        // true                             
-        assert cl() == this         // true                               
-        def enclosed = {
-            { -> delegate }.call()                          
-        }
-        assert enclosed() == enclosed   // true:  in nested closures, the delegate == the owner                    
-    }
-}
-```
-
+* The delegate of a closure can be changed to any object. 
 * In nested closures, the delegate will correspond to the owner.
+   ```groovy
+   class Enclosing {
+       void run() {
+           def cl = { getDelegate() }                          
+           def cl2 = { delegate }                              
+           assert cl() == cl2()        // true                             
+           assert cl() == this         // true                               
+           def enclosed = {
+               { -> delegate }.call()                          
+           }
+           assert enclosed() == enclosed   // true:  in nested closures, the delegate == the owner                    
+       }
+   }
+   ```
 
-The delegate of a closure can be changed to any object. 
+#### Assigning an object to the closure's `delegate` property achieves the same effect as assigning a function to a property of an object in JavaScript.  
+
+If you assign the function to a property of a different object, and invoke the function through that object, then
+the meaning of `this` changes to the new object within the function.
 
 ```groovy
 // Let’s create two classes which are not subclasses of each other but both define a property called name:
