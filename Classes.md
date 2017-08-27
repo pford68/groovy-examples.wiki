@@ -66,7 +66,8 @@ class Main {
 println 'Groovy world!'
 ```
 
-* A script is always compiled into a class. The Groovy compiler will compile the class for you, with the body of the script copied into a run method.[1](#after-script-compiled)
+* A script is always compiled into a class. The Groovy compiler will compile the class for you, with the body of the script copied into a run method.[3](#after-script-compiled)
+* If the script is in a file, then the base name of the file is used to determine the name of the generated script class. For example, if the name of the file is Main.groovy, then the script class is going to be Main.
 
 
 
