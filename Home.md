@@ -97,7 +97,7 @@ assert myInt != different
 ```
 
 ## Truth
-TBD
+TBD. See http://groovy-lang.org/semantics.html#Groovy-Truth
 
 ## Visibility
 * Everything has `public` visibility by default.  
@@ -108,6 +108,7 @@ TBD
 * [Groovy vs. Java](http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfE2V8f)
 * [Operators](http://docs.groovy-lang.org/latest/html/documentation/core-operators.html)
 * http://groovy-lang.org/semantics.html#_optional_return_keyword
+* http://groovy-lang.org/semantics.html#Groovy-Truth
 
 ## Notes
 1. <a name="object-equality-note"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
