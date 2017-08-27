@@ -358,7 +358,24 @@ The behavior of the cache can be tweaked using alternate methods:
 
 The cache used in all memoize variants is a LRU cache.
 
+### Composition
+Closure composition corresponds to the concept of function composition, creating a new function by composing two or more functions (chaining calls).
 
+```groovy
+def plus2  = { it + 2 }
+def times3 = { it * 3 }
+
+def times3plus2 = plus2 << times3
+assert times3plus2(3) == 11
+assert times3plus2(4) == plus2(times3(4))
+
+def plus2times3 = times3 << plus2
+assert plus2times3(3) == 15
+assert plus2times3(5) == times3(plus2(5))
+
+// reverse composition
+assert times3plus2(3) == (times3 >> plus2)(3)
+```
 
 ## References
 * http://groovy-lang.org/closures.html
