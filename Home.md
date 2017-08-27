@@ -13,6 +13,7 @@
 
 ## Basics
 * Very similar to Java, but less verbose.
+* Groovy is a superset of Java, which means a Java program will run fine in Groovy environment, but vice-versa may or may not run, depending upon whether it’s written in groovy or Java.
 * Runs on the JVM, and Groovy scripts can use Java classes.
 * Files have `.groovy` extensions
 * Semicolons are optional at the end of lines.
@@ -100,6 +101,7 @@ assert myInt != different
 * To assign package (default) visibility to a class or method, you must annotate it with `@PackageScope`.
 
 ## References
+* [Groovy vs. Java](http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfE2V8f)
 * [Operators](http://docs.groovy-lang.org/latest/html/documentation/core-operators.html)
 
 ## Notes
