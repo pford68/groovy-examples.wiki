@@ -267,8 +267,10 @@ class Enclosing {
 
 * In nested closures, the delegate will correspond to the owner.
 
-The delegate of a closure can be changed to any object. Let’s illustrate this by creating two classes which are not subclasses of each other but both define a property called name:
+The delegate of a closure can be changed to any object. 
+
 ```groovy
+// Let’s create two classes which are not subclasses of each other but both define a property called name:
 class Person {
     String name
 }
@@ -278,7 +280,29 @@ class Thing {
 
 def p = new Person(name: 'Norman')
 def t = new Thing(name: 'Teapot')
+
+// Then let’s define a closure which fetches the name property on the delegate:
+def upperCasedName = { delegate.name.toUpperCase() }
+
+// Then by changing the delegate of the closure, you can see that the target object will change:
+upperCasedName.delegate = p
+assert upperCasedName() == 'NORMAN'
+upperCasedName.delegate = t
+assert upperCasedName() == 'TEAPOT'
 ```
+
+The behavior of using a delegate is not much different from having a local variable defined in the lexical scope of the closure:
+```groovy
+def target = p
+def upperCasedNameUsingVar = { target.name.toUpperCase() }
+assert upperCasedNameUsingVar() == 'NORMAN'
+```
+However, there are major differences:
+1. in the last example, target is a local variable referenced from within the closure
+1.  the delegate can be used transparently, that is to say without prefixing method calls with delegate.
+
+
+
 
 
 ## Functional Programming
