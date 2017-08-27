@@ -304,13 +304,60 @@ However, there are major differences:
 1. in the last example, target is a local variable referenced from within the closure
 1.  the delegate can be used transparently, that is to say without prefixing method calls with delegate.
 
-
+### Delegation Strategy
+TBD
 
 
 
 ## Functional Programming
+
 ### Currying
+In Groovy, "currying" refers to the concept of partial application. It does not correspond to the real concept of currying in functional programming because of the different scoping rules that Groovy applies on closures. Currying in Groovy will let you set the value of one parameter of a closure, and it will return a new closure accepting one less argument.
+
+#### Left currying
+Left currying is the fact of setting the left-most parameter of a closure.
+```groovy
+def nCopies = { int n, String str -> str*n }    
+def twice = nCopies.curry(2)                    
+assert twice('bla') == 'blabla'                 
+assert twice('bla') == nCopies(2, 'bla') 
+```
+#### Right Currying
+Groovy also supports right-currying, using `rcurry()`, to set the right-most parameter:
+```groovy
+def nCopies = { int n, String str -> str*n }    
+def blah = nCopies.rcurry('bla')                
+assert blah(2) == 'blabla'                      
+assert blah(2) == nCopies(2, 'bla')  
+```
+
 ### Memoization
+Memoization allows the result of the call of a closure to be cached. This is useful if the computation done by a function (closure) is slow, but you know that this function is going to be called often with the same arguments. A typical example is the Fibonacci suite. 
+
+#### Slow example
+```groovy
+def fib
+fib = { long n -> n<2?n:fib(n-1)+fib(n-2) }
+assert fib(15) == 610 // slow!
+```
+It is a naive implementation because 'fib' is often called recursively with the same arguments, leading to an exponential algorithm:
+* computing fib(15) requires the result of fib(14) and fib(13)
+* computing fib(14) requires the result of fib(13) and fib(12)
+
+#### Fast, memoized example
+```groovy
+fib = { long n -> n<2?n:fib(n-1)+fib(n-2) }.memoize()
+assert fib(25) == 75025 // fast!
+```
+The cache works using the actual values of the arguments. This means that you should be very careful if you use memoization with something else than primitive or boxed primitive types.
+
+The behavior of the cache can be tweaked using alternate methods:
+* `memoizeAtMost` will generate a new closure which caches at most `n` values
+* `memoizeAtLeast` will generate a new closure which caches at least `n` values
+* `memoizeBetween` will generate a new closure which caches at least `n` values and at most `n` values
+
+The cache used in all memoize variants is a LRU cache.
+
 
 
 ## References
