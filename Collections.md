@@ -78,4 +78,6 @@ assert matrix2 instanceof Integer[][]
 * Java’s array initializer notation is not supported by Groovy:  the curly braces can be misinterpreted with the notation of Groovy closures.
 
 ## References
+* http://groovy-lang.org/syntax.html#_lists
+* http://groovy-lang.org/syntax.html#_arrays
 * http://grails.asia/groovy-add-to-map
