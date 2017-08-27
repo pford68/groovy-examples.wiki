@@ -66,6 +66,10 @@ class Main {
 println 'Groovy world!'
 ```
 
+* A script is always compiled into a class. The Groovy compiler will compile the class for you, with the body of the script copied into a run method.[1](#after-script-compiled)
+
+
+
 
 ## References
 * http://groovy-lang.org/objectorientation.html
@@ -81,3 +85,17 @@ println 'Groovy world!'
 1. <a name="coerce_lists"></a>http://groovy-lang.org/objectorientation.html#_constructors
 
    There is [sic] three forms of using a declared constructor. The first one is the normal Java way, with the new keyword. The others rely on coercion of lists into the desired types. In this case, it is possible to coerce with the as keyword and by statically typing the variable. 
+
+1. <a name="after-script-compiled"></a>
+   The script `println 'Groovy world!'` is equivalent to this:
+   ```groovy
+   import org.codehaus.groovy.runtime.InvokerHelper
+   class Main extends Script {                     
+       def run() {                                 
+           println 'Groovy world!'                 
+       }
+       static void main(String[] args) {           
+           InvokerHelper.runScript(Main, args)     
+       }
+   }
+   ```
