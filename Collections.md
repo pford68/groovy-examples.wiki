@@ -79,5 +79,7 @@ assert matrix2 instanceof Integer[][]
 
 ## References
 * http://groovy-lang.org/syntax.html#_lists
+* http://groovy-lang.org/groovy-dev-kit.html#Collections-Lists
 * http://groovy-lang.org/syntax.html#_arrays
 * http://grails.asia/groovy-add-to-map
+* http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps
