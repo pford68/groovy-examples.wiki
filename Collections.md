@@ -1,3 +1,12 @@
+## Contents
+* [Lists](#lists)
+  * [Iterating](#iterating-lists)
+* [Maps](#maps)
+  * [Bracket Notation](#bracket-notation)
+  * [Iterating](#iterating-maps)
+* [Arrays](#arrays)
+* [Ranges](#ranges)
+
 ## Lists
 
 ```groovy
