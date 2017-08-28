@@ -95,7 +95,17 @@ assert matrix2 instanceof Integer[][]
 
 
 ## Ranges
-Ranges allow you to create a list of sequential values. These can be used as List since Range extends java.util.List.  Ranges defined with the `..` notation are inclusive (that is the list contains the from and to value).  Ranges defined with the `..<` notation are half-open, they include the first value but not the last value.
+
+```groovy
+def range = <start>..<end>
+```
+
+* Ranges allow you to create a list of sequential values. These can be used as List since Range extends java.util.List.  
+* Ranges defined with the `..` notation are inclusive (that is the list contains the from and to value).  
+* Ranges defined with the `..<` notation are half-open, they include the first value but not the last value.
+* Ranges can be used for any Java object which implements java.lang.Comparable for comparison
+* Ranges have methods `next()` and `previous()` to return the next / previous item in the range. 
+
 ```groovy
 // an inclusive range
 def range = 5..8
@@ -117,6 +127,21 @@ assert !range.contains(8)
 range = 1..10
 assert range.from == 1
 assert range.to == 10
+```
+
+### Iterating Ranges
+You can iterate on a range using a classic `for` loop:
+```groovy
+for (i in 1..10) {
+    println "Hello ${i}"
+}
+```
+
+Better yet, you can a range with the `each()` method:
+```groovy
+(1..10).each { i ->
+    println "Hello ${i}"
+}
 ```
 
 
