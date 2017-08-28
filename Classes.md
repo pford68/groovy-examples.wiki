@@ -3,6 +3,8 @@
 * [Properties](#properties)
 * [Constructors](#constructors)
 * [Scripts vs. Classes](#scripts-vs-classes)
+* [Inner Classes](#inner-classes)
+* [Interfaces](#interfaces)
 
 ## Syntax
 * Declared just like Java
@@ -85,6 +87,10 @@ println 'Groovy world!'
 * Methods and functions can be mixed with immediate code.
 
 
+## Inner Classes
+See http://groovy-lang.org/objectorientation.html
+## Interfaces
+See http://groovy-lang.org/objectorientation.html
 
 
 ## References
