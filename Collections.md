@@ -6,6 +6,7 @@
   * [Iterating](#iterating-maps)
 * [Arrays](#arrays)
 * [Ranges](#ranges)
+  * [Iterating](#iterating-ranges)
 
 ## Lists
 
@@ -152,3 +153,4 @@ Better yet, you can a range with the `each()` method:
 * http://grails.asia/groovy-add-to-map
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-Ranges
+* http://groovy-lang.org/groovy-dev-kit.html#Collections-EnhancedCollectionMethods
