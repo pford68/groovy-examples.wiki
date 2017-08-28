@@ -7,8 +7,11 @@
 * To create an empty list, assign empty brackets to a reference.
 * Use the `<<` leftShift operator to append elements to a list.
 
-## Maps
+### Iterating Lists
+Use `each()`, which takes a closure as input.
 
+
+## Maps
 ```groovy
 [key1: value1, key2: value2, ...]
 ```
@@ -40,6 +43,10 @@ personAgeMap.'Tim' = 55
 // Lastly, you can add entries coming from another map. You can push entries from one map to another, for example:
 personAgeMap << [Michael:29]
 ```
+
+### Iterating Maps
+Use `each()`, which takes a closure as input.
+
 
 ## Arrays
 Groovy reuses the list notation for arrays, but to make such literals arrays, you need to explicitly define the type of the array through coercion or type declaration.
@@ -77,9 +84,37 @@ assert matrix2 instanceof Integer[][]
 
 * Java’s array initializer notation is not supported by Groovy:  the curly braces can be misinterpreted with the notation of Groovy closures.
 
+
+## Ranges
+Ranges allow you to create a list of sequential values. These can be used as List since Range extends java.util.List.  Ranges defined with the `..` notation are inclusive (that is the list contains the from and to value).  Ranges defined with the `..<` notation are half-open, they include the first value but not the last value.
+```groovy
+// an inclusive range
+def range = 5..8
+assert range.size() == 4
+assert range.get(2) == 7
+assert range[2] == 7
+assert range.contains(5)
+assert range.contains(8)
+
+// lets use a half-open range
+range = 5..<8
+assert range.size() == 3
+assert range.get(2) == 7
+assert range[2] == 7
+assert range.contains(5)
+assert !range.contains(8)
+
+//get the end points of the range without using indexes
+range = 1..10
+assert range.from == 1
+assert range.to == 10
+```
+
+
 ## References
 * http://groovy-lang.org/syntax.html#_lists
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-Lists
 * http://groovy-lang.org/syntax.html#_arrays
 * http://grails.asia/groovy-add-to-map
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps
+* http://groovy-lang.org/groovy-dev-kit.html#Collections-Ranges
