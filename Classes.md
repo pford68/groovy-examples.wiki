@@ -96,7 +96,7 @@ See http://groovy-lang.org/objectorientation.html
 
 ## Objects
 ### The `with` method
-Objects have a `with()` method like you see in other languages.  While in JavaScript its use is discouraged for security/safety reasons, it is very much encouraged in Groovy.[2](#with)  The `with()` method provides a concise syntax for performing multiple operations on the same object--that is, for invoking accessing methods and properties on the same object.
+Objects have a `with()` method like you see in other languages.  While in JavaScript its use is discouraged for security/safety reasons, it is very much encouraged in Groovy.[4](#with)  The `with()` method provides a concise syntax for performing multiple operations on the same object--that is, for invoking accessing methods and properties on the same object.
 
 Example without `with()`:
 Below we are accessing properties and methods of the same object and having to repeat the object reference (e.g., server) each time.
