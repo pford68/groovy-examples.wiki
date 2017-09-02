@@ -5,6 +5,7 @@
 * [Scripts vs. Classes](#scripts-vs-classes)
 * [Inner Classes](#inner-classes)
 * [Interfaces](#interfaces)
+* [Objects](#objects)
 
 ## Syntax
 * Declared just like Java
@@ -93,6 +94,32 @@ See http://groovy-lang.org/objectorientation.html
 See http://groovy-lang.org/objectorientation.html
 
 
+## Objects
+### The `with` method
+Objects have a `with()` method like you see in other languages.  While in JavaScript its use is discouraged for security/safety reasons, it is very much encouraged in Groovy.[2](#with)  The `with()` method provides a concise syntax for performing multiple operations on the same object--that is, for invoke accessing methods and properties on the same object.
+
+Example without `with()`:
+Below we are accessing properties and methods of the same object and having to repeat the object reference (e.g., server) each time.
+```groovy
+server.name = application.name
+server.status = status
+server.sessionCount = 3
+server.start()
+server.stop()
+```
+
+Same example with `with()`:
+The `with()` block simply eliminates the need to repeat the object reference in each line.
+```groovy
+server.with {
+    name = application.name
+    status = status
+    sessionCount = 3
+    start()
+    stop()
+}
+```
+
 ## References
 * http://groovy-lang.org/objectorientation.html
 * http://groovy-lang.org/style-guide.html#_initializing_beans_with_named_parameters_and_the_default_constructor
@@ -121,3 +148,4 @@ See http://groovy-lang.org/objectorientation.html
        }
    }
    ```
+1. <a name="with"></a>http://groovy-lang.org/style-guide.html#_using_with_for_repeated_operations_on_the_same_bean
