@@ -1,5 +1,5 @@
 ## Reading JSON
-To deserialize JSON strings, use `JsonSlurper` from the `groovy.json` package.  It takes a String a JSON text and converts it to a Groovy/Java Object.  
+To deserialize JSON strings, use `JsonSlurper` from the `groovy.json` package.  It takes a String of JSON text and converts it to a Groovy/Java Object.  
 
 To read JSON from a file:
 1. As always in Java/Groovy, create a File object, passing the path to the File constructor.
