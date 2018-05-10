@@ -149,3 +149,6 @@ server.with {
    }
    ```
 1. <a name="with"></a>http://groovy-lang.org/style-guide.html#_using_with_for_repeated_operations_on_the_same_bean
+
+## Related
+* [Traits](traits)
