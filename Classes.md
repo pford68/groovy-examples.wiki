@@ -6,6 +6,8 @@
 * [Inner Classes](#inner-classes)
 * [Interfaces](#interfaces)
 * [Objects](#objects)
+* [Notes](#notes)
+* [Related](#related)
 
 ## Syntax
 * Declared just like Java
