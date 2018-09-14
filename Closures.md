@@ -246,8 +246,10 @@ class NestedClosures {
 
 
 ### The Delegate of a closure 
-The delegate  is a powerful concept for building domain specific languages in Groovy. 
+The delegate  is a powerful concept for building domain specific languages in Groovy.  In short, the `delegate` property lets you set the meaning of `this` or `owner` in a closure.
+
 While `this` and `owner` refer to the lexical scope of a closure, the delegate is a user-defined object that a closure will use.  Assign an object to the `delegate` property of the closure to set or to change the delegate.
+
 * The delegate of a closure can be accessed by using the `delegate` property or calling the `getDelegate` method. 
 * By default, the delegate is set to `owner`.
 * The delegate of a closure can be changed to any object. 
@@ -397,9 +399,13 @@ assert plus2times3(5) == times3(plus2(5))
 assert times3plus2(3) == (times3 >> plus2)(3)
 ```
 
-## References
-* http://groovy-lang.org/closures.html
-
 
 ## Notes
 1. <a name="closure-param-caveat"></a>Actually "must be declared" may be too strong.  Perhaps `def` would work.
+
+
+## References
+* http://groovy-lang.org/closures.html
+
+## Related
+* [Domain-Specific Languages](domain-specific-languages)
