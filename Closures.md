@@ -304,8 +304,28 @@ However, there are major differences:
 1. in the last example, target is a local variable referenced from within the closure
 1.  the delegate can be used transparently, that is to say without prefixing method calls with delegate.
 
-### Delegation Strategy
-TBD
+#### Resolve Strategy
+Whenever, in a closure, a property is accessed without explicitly setting a receiver object, then a delegation strategy is involved.  Below, in the `cl` closure, you see an apparent reference to an undeclared variable `name`.  But since cl's delegate is set to an instance of Person, `name` is resolved as a property of Person.
+
+```groovy
+class Person {
+    String name
+}
+def p = new Person(name:'Igor')
+def cl = { name.toUpperCase() }                 
+cl.delegate = p                                 
+assert cl() == 'IGOR'   
+```
+
+The `resolveStrategy` of Closure determines the order in which Groovy tries to resolve such property references in a Closure.  
+
+* `Closure.OWNER_FIRST` is the default strategy. If a property/method exists on the owner, then it will be called on the owner. If not, then the delegate is used.
+* `Closure.DELEGATE_FIRST` reverses the logic: the delegate is used first, then the owner
+* `Closure.OWNER_ONLY` will only resolve the property/method lookup on the owner: the delegate will be ignored.
+* `Closure.DELEGATE_ONLY` will only resolve the property/method lookup on the delegate: the owner will be ignored.
+* `Closure.TO_SELF` can be used by developers who need advanced meta-programming techniques and wish to implement a custom resolution strategy: the resolution will not be made on the owner or the delegate but only on the closure class itself. It makes only sense to use this if you implement your own subclass of Closure.
+
+
 
 
 
