@@ -30,7 +30,6 @@ While Groovy can use the same operators as Java, operators are all implemented b
 |a >= b|a.compareTo(b) >= 0
 |a < b|a.compareTo(b) < 0
 |a ⇐ b|a.compareTo(b) ⇐ 0
-|as as type|a.asType(typeClass)
 
 
 ### Example: Overloading `+`
