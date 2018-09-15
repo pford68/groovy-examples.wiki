@@ -62,7 +62,7 @@ It means that datatype or return type of a property/function/method is unspecifi
 
 
 ## Operators
-###The Elvis Operator: `?:`<a name="the-elvis-operator"></a>
+### The Elvis Operator: `?:`<a name="the-elvis-operator"></a>
 A more concise ternary operator which says, "if the expression is null, do this."
 
 ```groovy
@@ -76,10 +76,10 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
 
-###The Null-Check Operator: `?`<a name="the-null-check-operator"></a>
+### The Null-Check Operator: `?`<a name="the-null-check-operator"></a>
 TBD
 
-###The Spread Operator: `*`<a name="the-spread-operator"></a>
+### The Spread Operator: `*`<a name="the-spread-operator"></a>
 TBD
 
 ### Equality
