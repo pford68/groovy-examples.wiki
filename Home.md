@@ -76,10 +76,10 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
 
-### The Null-Check Operator: `?`<a name="the-null-check-operator"></a>
+### <a name="the-null-check-operator"></a>The Null-Check Operator: `?`
 TBD
 
-### The Spread Operator: `*`<a name="the-spread-operator"></a>
+### <a name="the-spread-operator"></a>The Spread Operator: `*`
 TBD
 
 ### Equality
