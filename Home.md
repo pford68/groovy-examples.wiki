@@ -6,6 +6,9 @@
 * [The `def` keyword](#the-def-keyword)
 * [Functions](#functions)
 * [Operators](#operators)
+   * [Elvis Operator](#the-elvis-operator)
+   * [Null-Check Operator](#the-null-check-operator)
+   * [Spread Operator](#the-spread-operator)
    * [Object Equality](#object-equality)
 * [Truth](#truth)
 * [Visibility](#visibility)
@@ -72,6 +75,12 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 // sampleText to elvisOuput, otherwise assign 'Viva Las Vegas!' to elvisOutput.
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
+
+### The Null-Check Operator: `?`
+TBD
+
+### The Spread Operator: `*`
+TBD
 
 ### Equality
 #### Object Equality
