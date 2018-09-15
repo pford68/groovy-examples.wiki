@@ -62,7 +62,7 @@ It means that datatype or return type of a property/function/method is unspecifi
 
 
 ## Operators
-### The Elvis Operator: `?:`<a name="the-elvis-operator"></a>
+### <a name="the-elvis-operator"></a>The Elvis Operator: `?:`
 A more concise ternary operator which says, "if the expression is null, do this."
 
 ```groovy
