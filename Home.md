@@ -8,7 +8,9 @@
 * [Operators](#operators)
    * [Elvis Operator](#the-elvis-operator)
    * [Null-Check Operator](#the-null-check-operator)
+   * [Spaceship Operator](#the-spaceship-operator)
    * [Spread Operator](#the-spread-operator)
+   * [Spread-Dot Operator](#the-spread-dot-operator)
    * [Object Equality](#object-equality)
 * [Truth](#truth)
 * [Visibility](#visibility)
@@ -79,7 +81,13 @@ def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ### <a name="the-null-check-operator"></a>The Null-Check Operator: `?`
 TBD
 
+### <a name="the-spaceship-operator"></a>The Spaceship Operator: `<=>`
+TBD
+
 ### <a name="the-spread-operator"></a>The Spread Operator: `*`
+TBD
+
+### <a name="the-spread-dot-operator"></a>The Spread-Dot Operator: `*.`
 TBD
 
 ### Equality
@@ -118,6 +126,7 @@ TBD. See http://groovy-lang.org/semantics.html#Groovy-Truth
 * [Operators](http://docs.groovy-lang.org/latest/html/documentation/core-operators.html)
 * http://groovy-lang.org/semantics.html#_optional_return_keyword
 * http://groovy-lang.org/semantics.html#Groovy-Truth
+* http://gr8labs.org/getting-groovy/#_operators
 
 ## Notes
 1. <a name="object-equality-note"> http://mrhaki.blogspot.com/2009/09/groovy-goodness-check-for-object.html
