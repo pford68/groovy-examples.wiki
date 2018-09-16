@@ -162,7 +162,6 @@ The Closure expression.
 The modified list collection.
 
 #### Example
-Following is an example of the usage of this method of the every method
 
 ```groovy
 class Example {
