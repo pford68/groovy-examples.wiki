@@ -8,6 +8,7 @@
 * [Interfaces](#interfaces)
 * [Objects](#objects)
 * [Notes](#notes)
+* [References](#references)
 * [Related](#related)
 
 ## Syntax
@@ -228,11 +229,6 @@ server.with {
 }
 ```
 
-## References
-* http://groovy-lang.org/objectorientation.html
-* http://groovy-lang.org/style-guide.html#_initializing_beans_with_named_parameters_and_the_default_constructor
-* http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfYiBvZ
-* http://groovy-lang.org/structure.html#_scripts_versus_classes
 
 ## Notes
 1. <a name="note1"></a>It is worth noting that this behavior of accessing the backing field directly is done in order to prevent a stack overflow when using the property access syntax within a class that defines the property.
@@ -258,6 +254,14 @@ server.with {
    }
    ```
 1. <a name="with"></a>http://groovy-lang.org/style-guide.html#_using_with_for_repeated_operations_on_the_same_bean
+
+
+## References
+* http://groovy-lang.org/objectorientation.html
+* http://groovy-lang.org/style-guide.html#_initializing_beans_with_named_parameters_and_the_default_constructor
+* http://javarevisited.blogspot.com/2016/09/10-basic-differences-between-java-and-groovy-programming.html#ixzz4qyfYiBvZ
+* http://groovy-lang.org/structure.html#_scripts_versus_classes
+
 
 ## Related
 * [Traits](traits)
