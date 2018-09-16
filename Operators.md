@@ -6,7 +6,6 @@
    * [Null-Check Operator](#null-check-operator-)
    * [Spaceship Operator](#spaceship-operator-)
    * [Spread Operator](#spread-operator-)
-   * [Spread-Dot Operator](#spread-dot-operator-)
 * [Operator Overloading](#operator-overloading)
 
 
@@ -98,11 +97,24 @@ TBD
 ### Spaceship Operator: `<=>`
 TBD
 
-### Spread Operator: `*`
-TBD
+### Spread Operator: `*.`
+The Spread Operator (`*.`) is used to invoke an action on all items of an aggregate object. It is equivalent to calling `collect()` on a Collection, calling the action on each item and collecting the result into a list:
 
-### Spread-Dot Operator: `*.`
-TBD
+```
+class Car {
+    String make
+    String model
+}
+def cars = [
+       new Car(make: 'Peugeot', model: '508'),
+       new Car(make: 'Renault', model: 'Clio')]       
+def makes = cars*.make                                
+assert makes == ['Peugeot', 'Renault'] 
+```               
+In this example, we:
+* build a list of Car items. The list is an aggregate of objects.
+* call the spread operator on the list, accessing the make property of each item
+* return a list of strings containing the values of `make` for each Car.
 
 
 
