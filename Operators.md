@@ -1,4 +1,46 @@
-## Introduction
+## Contents
+* [Overview](#overview)
+   * [Elvis Operator](#the-elvis-operator)
+   * [Null-Check Operator](#the-null-check-operator)
+   * [Spaceship Operator](#the-spaceship-operator)
+   * [Spread Operator](#the-spread-operator)
+   * [Spread-Dot Operator](#the-spread-dot-operator)
+   * [Object Equality](#object-equality)
+* [Operator Overloading](#operator-overloading)
+
+
+## Overview
+Groovy uses the same operators as in Java, but adds some others.
+
+### <a name="the-elvis-operator"></a>The Elvis Operator: `?:`
+A more concise ternary operator which says, "if the expression is null, do this."
+
+```groovy
+def sampleText
+ 
+// Normal ternary operator.
+def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
+ 
+// The Elvis operator in action. We must read: 'If sampleText is not null assign
+// sampleText to elvisOuput, otherwise assign 'Viva Las Vegas!' to elvisOutput.
+def elvisOutput = sampleText ?: 'Viva Las Vegas!'
+```
+
+### <a name="the-null-check-operator"></a>The Null-Check Operator: `?`
+TBD
+
+### <a name="the-spaceship-operator"></a>The Spaceship Operator: `<=>`
+TBD
+
+### <a name="the-spread-operator"></a>The Spread Operator: `*`
+TBD
+
+### <a name="the-spread-dot-operator"></a>The Spread-Dot Operator: `*.`
+TBD
+
+
+
+## Operator Overloading
 While Groovy can use the same operators as Java, operators are all implemented by methods in Groovy. This means we can do operator overriding in our own classes. This is very useful and can make more concise code.
 
 ### Operators and their corresponding methods
@@ -62,5 +104,8 @@ assert (m1 + m2).amount == 101  // plus()
 assert m1 + m2 == new Money(amount: 101)  // equals() and plus()
 ```
 
+
+
 ## References
+* http://groovy-lang.org/operators.html
 * http://gr8labs.org/getting-groovy/#_operator_overloading
