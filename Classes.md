@@ -23,7 +23,7 @@ A field is a member of a class or a trait which has:
 * a mandatory name
 
 A field may be initialized directly at declaration:
-```
+```groovy
 class Data {
     private String id = IDGenerator.next() 
     // ...
