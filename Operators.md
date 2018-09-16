@@ -1,18 +1,23 @@
 ## Contents
 * [Overview](#overview)
    * [Direct Field Access Operator](#the-direct-field-access-operator-)
-   * [Elvis Operator](#the-elvis-operator-)
-   * [Null-Check Operator](#the-null-check-operator-)
-   * [Spaceship Operator](#the-spaceship-operator-)
-   * [Spread Operator](#the-spread-operator-)
-   * [Spread-Dot Operator](#the-spread-dot-operator-)
+   * [Elvis Operator](#elvis-operator-)
+   * [Method Pointer Operator](method-pointer-operator)
+   * [Null-Check Operator](#null-check-operator-)
+   * [Spaceship Operator](#spaceship-operator-)
+   * [Spread Operator](#spread-operator-)
+   * [Spread-Dot Operator](#spread-dot-operator-)
 * [Operator Overloading](#operator-overloading)
 
 
 ## Overview
 Groovy uses the same operators as in Java, but adds some others.
 
-### <a name="the-elvis-operator"></a>The Elvis Operator: `?:`
+### Direct field access operator: `.@`
+TBD
+
+
+### Elvis Operator: `?:`
 A more concise ternary operator which says, "if the expression is null, do this."
 
 ```groovy
@@ -26,19 +31,20 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
 
-### Direct field access operator: `@.`
+
+### Method pointer operator: `.&`
 TBD
 
-### The Null-Check Operator: `?.`
+### Null-Check Operator: `?.`
 TBD
 
-### The Spaceship Operator: `<=>`
+### Spaceship Operator: `<=>`
 TBD
 
-### The Spread Operator: `*`
+### Spread Operator: `*`
 TBD
 
-### The Spread-Dot Operator: `*.`
+### Spread-Dot Operator: `*.`
 TBD
 
 
