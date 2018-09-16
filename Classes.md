@@ -86,7 +86,7 @@ assert p.wonder() == 'WonderMarge' // this will call the wonder method on Person
 ```     
 
 
-### Properties do not require a backing field
+#### Properties do not require a backing field
 By convention, Groovy will recognize properties **even if there is no backing field** provided there are getters or setters that follow the Java Beans specification. For example:
 ```groovy
 class PseudoProperties {
