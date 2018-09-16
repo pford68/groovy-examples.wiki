@@ -1,7 +1,7 @@
 ## Contents
 * [Overview](#overview)
    * [Elvis Operator](#the-elvis-operator)
-   * [Null-Check Operator](#the-null-check-operator)
+   * [Null-Check Operator](#the-null-check-operator-)
    * [Spaceship Operator](#the-spaceship-operator)
    * [Spread Operator](#the-spread-operator)
    * [Spread-Dot Operator](#the-spread-dot-operator)
@@ -26,7 +26,10 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
 
-### <a name="the-null-check-operator"></a>The Null-Check Operator: `?.`
+### Direct field access operator: `@.`
+TBD
+
+### The Null-Check Operator: `?.`
 TBD
 
 ### <a name="the-spaceship-operator"></a>The Spaceship Operator: `<=>`
