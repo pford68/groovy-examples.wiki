@@ -1,6 +1,6 @@
 ## Contents
 * [Overview](#overview)
-   * [Direct Field Access Operator](#the-direct-field-access-operator-)
+   * [Direct Field Access Operator](#direct-field-access-operator-)
    * [Elvis Operator](#elvis-operator-)
    * [Method Pointer Operator](method-pointer-operator)
    * [Null-Check Operator](#null-check-operator-)
@@ -14,7 +14,25 @@
 Groovy uses the same operators as in Java, but adds some others.
 
 ### Direct field access operator: `.@`
-TBD
+The use of `.@` forces usage of the field instead of the getter for that field.
+
+Example:
+```groovy
+class User {
+    public final String name                 
+    User(String name) { this.name = name}
+    String getName() { "Name: $name" }       
+}
+def user = new User('Bob')
+assert user.name == 'Name: Bob' 
+```             
+
+Here the `user.name` call triggers a call to the getter for name. If you want to retrieve the field instead of calling the getter, you can use the direct field access operator:
+
+```groovy
+assert user.@name == 'Bob'  
+```                 
+
 
 
 ### Elvis Operator: `?:`
