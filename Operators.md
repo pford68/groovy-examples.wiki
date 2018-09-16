@@ -34,7 +34,6 @@ assert user.@name == 'Bob'
 ```                 
 
 
-
 ### Elvis Operator: `?:`
 A more concise ternary operator which says, "if the expression is null, do this."
 
@@ -51,7 +50,42 @@ def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 
 
 ### Method pointer operator: `.&`
-TBD
+The method pointer operator (`.&`) call be used to store a reference to a method in a variable, in order to call it later:
+
+```groovy
+def str = 'example of method reference'            
+def fun = str.&toUpperCase                         
+def upper = fun()                                  
+assert upper == str.toUpperCase()
+```                  
+
+In this example:
+* the `str` variable contains a String
+* we store a reference to the `toUpperCase` method on the `str` instance inside a variable named `fun`
+* `fun` can be called like a regular method
+
+There are multiple advantages in using method pointers. First of all, the type of such a method pointer is a groovy.lang.Closure, so it can be used in any place a closure would be used. In particular, it is suitable to convert an existing method for the needs of the strategy pattern:
+
+#### Use of methods points for the Strategy pattern
+```groovy
+def transform(List elements, Closure action) {                    
+    def result = []
+    elements.each {
+        result << action(it)
+    }
+    result
+}
+String describe(Person p) {                                       
+    "$p.name is $p.age"
+}
+def action = this.&describe                                       
+def list = [
+    new Person(name: 'Bob',   age: 42),
+    new Person(name: 'Julia', age: 35)]                           
+assert transform(list, action) == ['Bob is 42', 'Julia is 35']   
+```
+
+
 
 ### Null-Check Operator: `?.`
 TBD
