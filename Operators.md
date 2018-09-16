@@ -127,7 +127,7 @@ In this example, we:
 The spread operator can be used on any class which implements the Iterable interface:
 
 #### Spreading method arguments
-You can concert a List to the arguments of a method call:
+You can convert a List to the arguments of a method call:
 
 ```groovy
 int function(int x, int y, int z) {
@@ -145,6 +145,17 @@ assert function(*args,5,6) == 26
 ```
 
 #### Spreading list items
+When used inside a list literal, the spread operator acts as if the spread element contents were inlined into the list, equivalent to using `addAll()`:
+
+```groovy
+def items = [4,5]                      
+def list = [1,2,3,*items,6]            
+assert list == [1,2,3,4,5,6]
+```           
+* items is a list
+* we want to insert the contents of the items list directly into list without having to call `addAll`
+* the contents of items has been merged into the list
+
 
 #### Spreading map items
 
