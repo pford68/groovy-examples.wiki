@@ -95,7 +95,14 @@ In this example:
 TBD
 
 ### Spaceship Operator: `<=>`
-TBD
+The spaceship operator (<=>) delegates to the compareTo method:
+
+```groovy
+assert (1 <=> 1) == 0
+assert (1 <=> 2) == -1
+assert (2 <=> 1) == 1
+assert ('a' <=> 'z') == -1
+```
 
 ### Spread Operator: `*.`
 The Spread Operator (`*.`) is used to invoke an action on all items of an aggregate object. It is equivalent to calling `collect()` on a Collection, calling the action on each item and collecting the result into a list:
@@ -117,6 +124,12 @@ In this example, we:
 * return a list of strings containing the values of `make` for each Car.
 
 The spread operator can be used on any class which implements the Iterable interface:
+
+#### Spreading method arguments
+
+#### Spreading list items
+
+#### Spreading map items
 
 
 
