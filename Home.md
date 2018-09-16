@@ -6,12 +6,7 @@
 * [The `def` keyword](#the-def-keyword)
 * [Functions](#functions)
 * [Operators](#operators)
-   * [Elvis Operator](#the-elvis-operator)
-   * [Null-Check Operator](#the-null-check-operator)
-   * [Spaceship Operator](#the-spaceship-operator)
-   * [Spread Operator](#the-spread-operator)
-   * [Spread-Dot Operator](#the-spread-dot-operator)
-   * [Object Equality](#object-equality)
+  * [Equality](#equality)
 * [Truth](#truth)
 * [Visibility](#visibility)
 * [References](#references)
@@ -64,31 +59,7 @@ It means that datatype or return type of a property/function/method is unspecifi
 
 
 ## Operators
-### <a name="the-elvis-operator"></a>The Elvis Operator: `?:`
-A more concise ternary operator which says, "if the expression is null, do this."
-
-```groovy
-def sampleText
- 
-// Normal ternary operator.
-def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
- 
-// The Elvis operator in action. We must read: 'If sampleText is not null assign
-// sampleText to elvisOuput, otherwise assign 'Viva Las Vegas!' to elvisOutput.
-def elvisOutput = sampleText ?: 'Viva Las Vegas!'
-```
-
-### <a name="the-null-check-operator"></a>The Null-Check Operator: `?`
-TBD
-
-### <a name="the-spaceship-operator"></a>The Spaceship Operator: `<=>`
-TBD
-
-### <a name="the-spread-operator"></a>The Spread Operator: `*`
-TBD
-
-### <a name="the-spread-dot-operator"></a>The Spread-Dot Operator: `*.`
-TBD
+For more on operators, see [Operators](operators)
 
 ### Equality
 #### Object Equality
