@@ -127,6 +127,22 @@ In this example, we:
 The spread operator can be used on any class which implements the Iterable interface:
 
 #### Spreading method arguments
+You can concert a List to the arguments of a method call:
+
+```groovy
+int function(int x, int y, int z) {
+    x*y+z
+}
+
+
+// you can call the method without having to define intermediate variables
+def args = [4,5,6]
+assert function(*args) == 26
+
+//It is even possible to mix normal arguments with spread ones:
+args = [4]
+assert function(*args,5,6) == 26
+```
 
 #### Spreading list items
 
