@@ -2,7 +2,7 @@
 * [Overview](#overview)
    * [Direct Field Access Operator](#direct-field-access-operator-)
    * [Elvis Operator](#elvis-operator-)
-   * [Method Pointer Operator](#method-pointer-operator)
+   * [Method Pointer Operator](#method-pointer-operator-)
    * [Null-Check Operator](#null-check-operator-)
    * [Spaceship Operator](#spaceship-operator-)
    * [Spread Operator](#spread-operator-)
