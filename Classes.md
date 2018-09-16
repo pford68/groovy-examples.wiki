@@ -85,16 +85,6 @@ p.name('Marge')          // `this` will call the name method on Person which per
 assert p.wonder() == 'WonderMarge' // this will call the wonder method on Person which performs a direct read access to the field
 ```     
 
-### Listing Class Properties
-It is possible to list the properties of a class thanks to the meta properties field of an instance:
-```groovy
-class Person {
-    String name
-    int age
-}
-def p = new Person()
-assert p.properties.keySet().containsAll(['name','age'])
-```
 
 ### Properties do not require a backing field
 By convention, Groovy will recognize properties **even if there is no backing field** provided there are getters or setters that follow the Java Beans specification. For example:
@@ -118,6 +108,18 @@ p.groovy = true      // writing p.groovy is allowed because there is a pseudo-wr
 
 This syntactic sugar is at the core of many DSLs written in Groovy.
 
+
+
+### Listing Class Properties
+It is possible to list the properties of a class thanks to the meta properties field of an instance:
+```groovy
+class Person {
+    String name
+    int age
+}
+def p = new Person()
+assert p.properties.keySet().containsAll(['name','age'])
+```
 
 
 ## Constructors
