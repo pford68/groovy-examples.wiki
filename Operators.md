@@ -94,8 +94,9 @@ In this example:
 ### Null-Check Operator: `?.`
 TBD
 
+
 ### Spaceship Operator: `<=>`
-The spaceship operator (<=>) delegates to the compareTo method:
+The spaceship operator (`<=>`) delegates to the `compareTo` method:
 
 ```groovy
 assert (1 <=> 1) == 0
