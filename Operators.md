@@ -158,7 +158,25 @@ assert list == [1,2,3,4,5,6]
 
 
 #### Spreading map items
+The spread map operator works in a similar manner as the spread list operator, but for maps. It allows you to merge the contents of a map into another map literal.  In the case of maps, the operator is a `*:`.
+```groovy
+def m1 = [c:3, d:4]                   
+def map = [a:1, b:2, *:m1]            
+assert map == [a:1, b:2, c:3, d:4]   
+``` 
+* m1 is the map that we want to inline
+* we use the `*:m1` notation to spread the contents of m1 into map
+* map contains all the elements of m1
 
+The position of the spread map operator is relevant, like illustrated in the following example:
+```groovy
+def m1 = [c:3, d:4]                   
+def map = [a:1, b:2, *:m1, d: 8]      
+assert map == [a:1, b:2, c:3, d:8]    
+```
+* m1 is the map that we want to inline
+* we use the `*:m1` notation to spread the contents of m1 into map, but redefine the key d after spreading
+* map contains all the expected keys, but d was redefined
 
 
 ## Operator Overloading
