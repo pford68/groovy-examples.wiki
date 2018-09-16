@@ -1,5 +1,6 @@
 ## Contents
 * [Syntax](#syntax)
+* [Fields](#fields)
 * [Properties](#properties)
 * [Constructors](#constructors)
 * [Scripts vs. Classes](#scripts-vs-classes)
@@ -13,8 +14,111 @@
 * Declared just like Java
 * Omitting the access modifier gives the class **public** visibility.
 
+## Fields
+A field is a member of a class or a trait which has:
+* a mandatory access modifier (public, protected, or private)
+* one or more optional modifiers (static, final, synchronized)
+* an optional type (though omitting the type is considered bad practice)
+* a mandatory name
+
+A field may be initialized directly at declaration:
+```
+class Data {
+    private String id = IDGenerator.next() 
+    // ...
+}
+```
+
+
 ## Properties
-* In Groovy, getters and setters are automatically generated for class members.
+A property is an externally visible feature of a class. Rather than just using a public field to represent such features (which provides a more limited abstraction and would restrict refactoring possibilities), the typical convention in Java is to follow JavaBean conventions, i.e. represent the property using a combination of a private backing field and getters/setters. Groovy follows these same conventions but provides a simpler approach to defining the property. You can define a property with:
+
+* an absent access modifier (no public, protected or private)
+* one or more optional modifiers (static, final, synchronized)
+* an optional type
+* a mandatory name
+
+Groovy will then generate the getters/setters appropriately. For example:
+```groovy
+class Person {
+    String name                             
+    int age                                 
+}
+```
+* creates a backing private String name field, a getName and a setName method
+* creates a backing private int age field, a getAge and a setAge method
+
+#### If a property is declared `final`, no setter is generated:
+```groovy
+class Person {
+    final String name                   
+    final int age                       
+    Person(String name, int age) {
+        this.name = name                
+        this.age = age                  
+    }
+}
+```
+* defines a read-only property of type String
+* defines a read-only property of type int
+* assigns the name parameter to the name field
+* assigns the age parameter to the age field
+
+#### Properties are accessed by name and will call the getter or setter transparently, unless the code is in the class which defines the property:[1](#note1)
+```groovy
+class Person {
+    String name
+    void name(String name) {
+        //this.name will directly access the field because the property 
+        //is accessed from within the class that defines it      
+        this.name = "Wonder$name" 
+    }
+    String wonder() {
+        this.name  //As in name() above, read access is done directly on the name field                 
+    }
+}
+
+def p = new Person()
+p.name = 'Marge'         // write access to the property is done outside of the Person class so it will implicitly call setName                       
+assert p.name == 'Marge' // read access to the property is done outside of the Person class so it will implicitly call getName             
+p.name('Marge')          // `this` will call the name method on Person which performs a direct access to the field                     
+assert p.wonder() == 'WonderMarge' // this will call the wonder method on Person which performs a direct read access to the field
+```     
+
+### Listing Class Properties
+It is possible to list the properties of a class thanks to the meta properties field of an instance:
+```groovy
+class Person {
+    String name
+    int age
+}
+def p = new Person()
+assert p.properties.keySet().containsAll(['name','age'])
+```
+
+### Properties do not require a backing field
+By convention, Groovy will recognize properties **even if there is no backing field** provided there are getters or setters that follow the Java Beans specification. For example:
+```groovy
+class PseudoProperties {
+    // a pseudo property "name"
+    void setName(String name) {}
+    String getName() {}
+
+    // a pseudo read-only property "age"
+    int getAge() { 42 }
+
+    // a pseudo write-only property "groovy"
+    void setGroovy(boolean groovy) {  }
+}
+def p = new PseudoProperties()
+p.name = 'Foo'       // writing p.name is allowed because there is a pseudo-property name                
+assert p.age == 42   // reading p.age is allowed because there is a pseudo-readonly property age               
+p.groovy = true      // writing p.groovy is allowed because there is a pseudo-writeonly property groovy
+```                     
+
+This syntactic sugar is at the core of many DSLs written in Groovy.
+
+
 
 ## Constructors
 * Can be overloaded.
@@ -129,6 +233,7 @@ server.with {
 * http://groovy-lang.org/structure.html#_scripts_versus_classes
 
 ## Notes
+1. <a name="note1"></a>It is worth noting that this behavior of accessing the backing field directly is done in order to prevent a stack overflow when using the property access syntax within a class that defines the property.
 1. <a name="named_actual_parameters"></a>http://groovy-lang.org/objectorientation.html#_constructors
 
    >  In Groovy there are two ways to invoke constructors: with positional parameters or named parameters. The former one is like we invoke Java constructors, while the second way allows one to specify the parameter names when invoking the constructor.
