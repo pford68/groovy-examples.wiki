@@ -7,6 +7,8 @@
 * [Arrays](#arrays)
 * [Ranges](#ranges)
   * [Iterating](#iterating-ranges)
+* [Collection Methods](#collection-methods)
+  * [`collect()`](#collect)
 
 ## Lists
 
@@ -145,6 +147,39 @@ Better yet, you can a range with the `each()` method:
 }
 ```
 
+## Collection Methods
+### `collect`
+The method `collect` iterates through a collection, converting each element into a new value using the specified closure as the transformer.
+
+#### Syntax
+```groovy
+List collect(Closure closure)
+```
+##### Parameters
+The Closure expression.
+
+##### Return Value
+The modified list collection.
+
+#### Example
+Following is an example of the usage of this method of the every method
+
+```groovy
+class Example {
+   static void main(String[] args) {
+      def lst = [1,2,3,4];
+      def newlst = [];
+      newlst = lst.collect {element -> return element * element}
+      println(newlst);
+   } 
+}
+```
+
+When we run the above program, we will get the following result:
+```
+[1, 4, 9, 16] 
+```
+
 
 ## References
 * http://groovy-lang.org/syntax.html#_lists
@@ -154,3 +189,4 @@ Better yet, you can a range with the `each()` method:
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-Ranges
 * http://groovy-lang.org/groovy-dev-kit.html#Collections-EnhancedCollectionMethods
+* https://www.tutorialspoint.com/groovy/groovy_collect.htm
