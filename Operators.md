@@ -84,7 +84,12 @@ def list = [
     new Person(name: 'Julia', age: 35)]                           
 assert transform(list, action) == ['Bob is 42', 'Julia is 35']   
 ```
-
+In this example:
+* the transform method takes each element of the list and calls the action closure on them, returning a new list
+* we define a function that takes a Person and returns a String
+* we create a method pointer on that function
+* we create the list of elements we want to collect the descriptors
+* the method pointer can be used where a Closure was expected
 
 
 ### Null-Check Operator: `?.`
