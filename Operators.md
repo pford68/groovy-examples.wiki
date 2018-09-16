@@ -1,11 +1,11 @@
 ## Contents
 * [Overview](#overview)
-   * [Elvis Operator](#the-elvis-operator)
+   * [Direct Field Access Operator](#the-direct-field-access-operator-)
+   * [Elvis Operator](#the-elvis-operator-)
    * [Null-Check Operator](#the-null-check-operator-)
-   * [Spaceship Operator](#the-spaceship-operator)
-   * [Spread Operator](#the-spread-operator)
-   * [Spread-Dot Operator](#the-spread-dot-operator)
-   * [Object Equality](#object-equality)
+   * [Spaceship Operator](#the-spaceship-operator-)
+   * [Spread Operator](#the-spread-operator-)
+   * [Spread-Dot Operator](#the-spread-dot-operator-)
 * [Operator Overloading](#operator-overloading)
 
 
@@ -32,13 +32,13 @@ TBD
 ### The Null-Check Operator: `?.`
 TBD
 
-### <a name="the-spaceship-operator"></a>The Spaceship Operator: `<=>`
+### The Spaceship Operator: `<=>`
 TBD
 
-### <a name="the-spread-operator"></a>The Spread Operator: `*`
+### The Spread Operator: `*`
 TBD
 
-### <a name="the-spread-dot-operator"></a>The Spread-Dot Operator: `*.`
+### The Spread-Dot Operator: `*.`
 TBD
 
 
