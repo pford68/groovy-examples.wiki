@@ -126,7 +126,7 @@ assert p.properties.keySet().containsAll(['name','age'])
 ## Constructors
 * Can be overloaded.
 * Formal parameters do not need types.
-* Can be called either with positional or named parameters[1](#named_actual_parameters)
+* Can be called either with positional or named parameters[2](#named_actual_parameters)
 
 ### Default Constructors
 if you do not create a constructor (i.e., you use the default constructor), you always can invoke the 
@@ -147,7 +147,7 @@ def person7 = new PersonWOConstructor(name: 'Marie', age: 2)
 This saves you from having to overload the constructor many times to support the different parameter lists.
 
 ### Declared Constructors
-Declared constructors use positional parameters.  However, Lists can be coerced into creating instances, when declared constructors exist[2](#coerce_lists):
+Declared constructors use positional parameters.  However, Lists can be coerced into creating instances, when declared constructors exist[3](#coerce_lists):
 
 ```groovy
 class PersonConstructor {
@@ -184,7 +184,7 @@ class Main {
 println 'Groovy world!'
 ```
 
-* A script is always compiled into a class. The Groovy compiler will compile the class for you, with the body of the script copied into a run method.[3](#after-script-compiled)
+* A script is always compiled into a class. The Groovy compiler will compile the class for you, with the body of the script copied into a run method.[4](#after-script-compiled)
 * If the script is in a file, then the base name of the file is used to determine the name of the generated script class. For example, if the name of the file is Main.groovy, then the script class is going to be Main.
 * Variables in a script do not require a type defination.
   ```groovy 
@@ -205,7 +205,7 @@ See http://groovy-lang.org/objectorientation.html
 
 ## Objects
 ### The `with` method
-Objects have a `with()` method like you see in other languages.  While in JavaScript its use is discouraged for security/safety reasons, it is very much encouraged in Groovy.[4](#with)  The `with()` method provides a concise syntax for performing multiple operations on the same object--that is, for invoking accessing methods and properties on the same object.
+Objects have a `with()` method like you see in other languages.  While in JavaScript its use is discouraged for security/safety reasons, it is very much encouraged in Groovy.[5](#with)  The `with()` method provides a concise syntax for performing multiple operations on the same object--that is, for invoking accessing methods and properties on the same object.
 
 Example without `with()`:
 Below we are accessing properties and methods of the same object and having to repeat the object reference (e.g., server) each time.
