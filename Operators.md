@@ -2,6 +2,7 @@
 * [Overview](#overview)
    * [Direct Field Access Operator](#direct-field-access-operator-)
    * [Elvis Operator](#elvis-operator-)
+   * [Membership Operator](#membership-operator-)
    * [Method Pointer Operator](#method-pointer-operator-)
    * [Null-Check Operator](#null-check-operator-)
    * [Spaceship Operator](#spaceship-operator-)
@@ -45,6 +46,16 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 // The Elvis operator in action. We must read: 'If sampleText is not null assign
 // sampleText to elvisOuput, otherwise assign 'Viva Las Vegas!' to elvisOutput.
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
+```
+
+
+### Membership Operator: `in`
+The membership operator (`in`) is equivalent to calling the `isCase` method. In the context of a List, it is equivalent to calling `contains`, like in the following example:
+
+```groovy
+def list = ['Grace','Rob','Emmy']
+assert ('Emmy' in list)                     
+// equivalent to calling list.contains('Emmy') or list.isCase('Emmy')
 ```
 
 
