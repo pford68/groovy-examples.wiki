@@ -26,7 +26,7 @@ def ternaryOutput = (sampleText != null) ? sampleText : 'Hello Groovy!'
 def elvisOutput = sampleText ?: 'Viva Las Vegas!'
 ```
 
-### <a name="the-null-check-operator"></a>The Null-Check Operator: `?`
+### <a name="the-null-check-operator"></a>The Null-Check Operator: `?.`
 TBD
 
 ### <a name="the-spaceship-operator"></a>The Spaceship Operator: `<=>`
