@@ -100,7 +100,7 @@ TBD
 ### Spread Operator: `*.`
 The Spread Operator (`*.`) is used to invoke an action on all items of an aggregate object. It is equivalent to calling `collect()` on a Collection, calling the action on each item and collecting the result into a list:
 
-```
+```groovy
 class Car {
     String make
     String model
@@ -115,6 +115,8 @@ In this example, we:
 * build a list of Car items. The list is an aggregate of objects.
 * call the spread operator on the list, accessing the make property of each item
 * return a list of strings containing the values of `make` for each Car.
+
+The spread operator can be used on any class which implements the Iterable interface:
 
 
 
