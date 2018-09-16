@@ -4,7 +4,7 @@
    * [Elvis Operator](#elvis-operator-)
    * [Membership Operator](#membership-operator-in)
    * [Method Pointer Operator](#method-pointer-operator-)
-   * [Null-Check Operator](#null-check-operator-)
+   * [Null-Safe Operator](#null-safe-operator-)
    * [Spaceship Operator](#spaceship-operator-)
    * [Spread Operator](#spread-operator-)
 * [Operator Overloading](#operator-overloading)
@@ -102,8 +102,18 @@ In this example:
 * the method pointer can be used where a Closure was expected
 
 
-### Null-Check Operator: `?.`
-TBD
+### Null-Safe Operator: `?.`
+Used to avoid a `NullPointerException`. Typically when you have a reference to an object you might need to verify that it is not null before accessing methods or properties of the object. To avoid this, the null-safe operator will simply return `null` instead of throwing an exception, like so:
+
+```groovy
+def person = Person.find { it.id == 123 }    
+def name = person?.name                      
+assert name == null
+```   
+In this example:                       
+* `find` will return a `null` instance
+* use of the null-safe operator prevents a `NullPointerException`
+* result is null
 
 
 ### Spaceship Operator: `<=>`
